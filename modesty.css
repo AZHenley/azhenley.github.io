@@ -27,7 +27,7 @@ a {
     text-decoration:none;
 }
 
-img, iframe, canvas {
+iframe, canvas {
     max-width:100%;
 }
 
