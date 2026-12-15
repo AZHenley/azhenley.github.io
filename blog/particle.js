@@ -24,14 +24,14 @@ let particlesText = document.getElementById("particles");
 output1.innerHTML = slider1.value; 
 slider1.oninput = function() {
     output1.innerHTML = this.value;
-    burstsize = this.value;
+    burstsize = parseInt(this.value, 10);
 }
 let slider2 = document.getElementById("s2");
 let output2 = document.getElementById("st2");
 output2.innerHTML = slider2.value; 
 slider2.oninput = function() {
     output2.innerHTML = this.value;
-    burstdelay = this.value;
+    burstdelay = parseInt(this.value, 10);
 }
 
 ////
@@ -42,8 +42,8 @@ function run(obj) {
 }
 
 function move(obj, distance, direction) {
-    obj.x += Math.cos(direction + Math.PI / 2) * speed;
-    obj.y += Math.sin(direction + Math.PI / 2) * speed;
+    obj.x += Math.cos(direction + Math.PI / 2) * distance;
+    obj.y += Math.sin(direction + Math.PI / 2) * distance;
 }
 
 function rgbToHex(r, g, b) {
@@ -73,7 +73,8 @@ class Particle {
         this.r = this._r = 0;
         this.g = this._g = 0;
         this.b = this._b = 0;
-        this.alpha = 1;
+        this.a = 1;
+        this.z = 0;
         this.x = 0;
         this.y = 0;
         this.rotation = 0;
@@ -86,6 +87,14 @@ class Particle {
         this.shape.y = this.y;
     }
 
+    get alpha() {
+        return this.a;
+    }
+
+    set alpha(val) {
+        this.a = val;
+    }
+
     update() {
         this.behavior(this);
         if(this.r != this._r || this.g != this._g || this.b != this._b) {
@@ -96,11 +105,13 @@ class Particle {
         this.shape.scale.x = this.xscale;
         this.shape.scale.y = this.yscale;
         this.shape.rotation = this.rotation;
-        this.shape.alpha = this.alpha;
-        this.zIndex = this.z;
+        this.shape.alpha = Math.max(0, Math.min(1, this.a));
+        this.shape.zIndex = this.z;
         this.life--;
         if (this.life <= 0) {
             app.stage.removeChild(this.shape);
+            this.shape.destroy();
+            return;
         }
         run(this);
         this._r = this.r;
@@ -128,8 +139,11 @@ class Emitter {
                 this.particles.push(newParticle);
             }
         }
+        this.particles = this.particles.filter(particle => {
+            particle.update();
+            return particle.life > 0;
+        });
         alive = app.stage.children.length;
-        this.particles.forEach(particle => particle.update());
     }
 }
 
@@ -175,7 +189,7 @@ function ParticleCanvas(element, w, h) {
 }
 
 function start(c1, c2) {
-    app.stage.removeChildren();
+    app.stage.removeChildren().forEach(child => child.destroy());
     code1 = c1;
     code2 = c2;
     time = 0; 

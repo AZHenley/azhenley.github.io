@@ -155,7 +155,7 @@ p.phase = Math.floor(time/100) % 5; // Assign a phase based on the time`
 ];
 
 window.onload = function() {
-    ParticleCanvas(document.getElementById('display'), 600, 400, "", "");
+    ParticleCanvas(document.getElementById('display'), 600, 400);
     editor1 = ace.edit("tb1");
     editor1.session.setMode("ace/mode/javascript");
     editor2 = ace.edit("tb2");
@@ -189,5 +189,5 @@ function presetSelected() {
         editor1.setValue(selectedPreset.tb1, 1);
         editor2.setValue(selectedPreset.tb2, 1);
     }
-    restart()
+    restart();
 }

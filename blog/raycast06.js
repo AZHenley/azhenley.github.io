@@ -20,11 +20,24 @@ class Raycaster06 {
             this.keyState[event.code] = false;
         }.bind(this));
 
-        this.canvas.addEventListener('focus', () => this.focused = true);
-        this.canvas.addEventListener('blur', () => this.focused = false);
+        this.focused = false;
+        this.animationId = null;
+
+        this.canvas.addEventListener('focus', () => {
+            this.focused = true;
+            if (!this.animationId) this.gameLoop();
+        });
+        this.canvas.addEventListener('blur', () => {
+            this.focused = false;
+            this.keyState = {};
+            if (this.animationId) {
+                cancelAnimationFrame(this.animationId);
+                this.animationId = null;
+            }
+        });
 
         this.gameLoop = this.gameLoop.bind(this);
-        this.gameLoop();
+        this.render();
     }
 
     placeRandomRoom(map, width, height) {
@@ -51,8 +64,12 @@ class Raycaster06 {
         function dfs(x, y) {
             map[y][x] = 0; // Mark as visited
 
-            // Randomly shuffle directions
-            const shuffledDirections = directions.sort(() => Math.random() - 0.5);
+            // Randomly shuffle a copy of directions
+            const shuffledDirections = [...directions];
+            for (let i = shuffledDirections.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffledDirections[i], shuffledDirections[j]] = [shuffledDirections[j], shuffledDirections[i]];
+            }
 
             // Visit all possible directions
             for (const [dx, dy] of shuffledDirections) {
@@ -85,14 +102,19 @@ class Raycaster06 {
 
         // Increment x and y until we hit a wall
         let i = 0;
-        while (this.map[Math.floor(y)][Math.floor(x)] === 0) {
+        while (true) {
+            const mapX = Math.floor(x);
+            const mapY = Math.floor(y);
+            if (mapY < 0 || mapY >= this.map.length || mapX < 0 || mapX >= this.map[0].length || this.map[mapY][mapX] !== 0) {
+                break;
+            }
             x += dx * 0.1;
             y += dy * 0.1;
             i++;
             if (i > 400) break;  // Prevent infinite loops
         }
 
-        const distance = Math.sqrt((x - this.player.x) ** 2 + (y - this.player.y) ** 2);
+        const distance = Math.max(Math.sqrt((x - this.player.x) ** 2 + (y - this.player.y) ** 2), 0.001);
         const wallHeight = 300 / distance;
 
         return { distance, wallHeight };
@@ -232,20 +254,23 @@ class Raycaster06 {
         this.ctx.stroke();
     }
 
+    render() {
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        this.raycast();
+        this.drawMiniMap();
+    }
+
     // Update gameLoop function to include updatePlayer
     gameLoop() {
-        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        if (!this.focused) {
+            this.animationId = null;
+            return;
+        }
 
-        // Update player state based on key presses
-        if (this.focused) this.updatePlayer();
+        this.updatePlayer();
+        this.render();
 
-        // Rendering logic
-        this.raycast();
-
-        // Draw the mini-map
-        this.drawMiniMap();
-
-        requestAnimationFrame(this.gameLoop);
+        this.animationId = requestAnimationFrame(this.gameLoop);
     }
 }
 

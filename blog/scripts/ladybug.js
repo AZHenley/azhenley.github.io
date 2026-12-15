@@ -256,7 +256,24 @@
     }
 
     function startSimulation() {
-        targetRuns = parseInt(totalRunsInput.value) || 100;
+        targetRuns = Math.max(1, parseInt(totalRunsInput.value, 10) || 100);
+        if (completedRuns >= targetRuns) {
+            position = 0;
+            visited = new Set([0]);
+            steps = 0;
+            completedRuns = 0;
+            totalSteps = 0;
+            for (let i = 1; i <= 11; i++) endCounts[i] = 0;
+            updateStats();
+            updateDistribution();
+            drawClock();
+        } else if (visited.size === 12) {
+            position = 0;
+            visited = new Set([0]);
+            steps = 0;
+            updateStats();
+            drawClock();
+        }
         running = true;
         startBtn.disabled = true;
         stopBtn.disabled = false;
