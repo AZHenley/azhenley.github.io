@@ -84,7 +84,7 @@
 
 <p>In college, I took it up a notch with my <a href="makinggames.html">games</a>. They were played by millions, and I even made money! My coding skills were finally maturing, I could put what I read in books into practice, and my roommate spent every waking moment making games.</p>
     
-<p>I used finite state machines for the enemy behaviors, the factory pattern to spawn and manage objects, and higher order functions to make enemies and weapons composable. Each unit, each weapon, and each bullet was given a set of behavior functions that would execute each frame to determine what happens next (e.g., the weapon will shoot bullets in bursts that are in the shape of a narrow cone that oscillates left and right 25 degrees; the bullets will slightly home into the nearest target and have a 1% chance of ricocheting)</p>
+<p>I used finite state machines for the enemy behaviors, the factory pattern to spawn and manage objects, and higher order functions to make enemies and weapons composable. Each unit, each weapon, and each bullet was given a set of behavior functions that would execute each frame to determine what happens next (e.g., the weapon will shoot bullets in bursts that are in the shape of a narrow cone that oscillates left and right 25 degrees; the bullets will slightly home into the nearest target and have a 1% chance of ricocheting).</p>
 
 <img src="images/ermy.png" class="center" style="max-width:80%;border:1px solid #000000;" alt="">
 
@@ -95,14 +95,14 @@
 <img src="images/darkestdays2.gif" class="center" style="max-width:80%;border:1px solid #000000;" alt="">
 
 
-<p>But this isn't AI, right? In the end, it is just some handcrafted if statements and well-architectured function calls. <i>Hmmm</i>.</p>
+<p>But this isn't AI, right? In the end, it is just some handcrafted if statements and well-architected function calls. <i>Hmmm</i>.</p>
 
 
 <h3>First-order logic, knowledge representation, support vector machines, and neural networks</h3>
 
-<p>After graduating, I enrolled in a MS program at the very last minute (as in, after the deadline and just before the Spring semester started). That meant most of the courses were full. I signed up for the only ones available, which included Artificial Intelligence and Neural Networks. I was hoping for a compilers course!</p>
+<p>After graduating, I enrolled in an MS program at the very last minute (as in, after the deadline and just before the Spring semester started). That meant most of the courses were full. I signed up for the only ones available, which included Artificial Intelligence and Neural Networks. I was hoping for a compilers course!</p>
 
-<p>I was disappointed when I found out that neither of these courses involved any coding or how to implement what we learned. They were very high level and we spent a lot of arguing over definitions.</p>
+<p>I was disappointed when I found out that neither of these courses involved any coding or how to implement what we learned. They were very high level and we spent a lot of time arguing over definitions.</p>
 
 <img src="images/aibook.jpg" class="center" style="max-width:50%;border:1px solid #000000;" alt="">
 
@@ -112,14 +112,14 @@
 <img src="images/neuralnetworkbook.jpg" class="center" style="max-width:50%;border:1px solid #000000;" alt="">
 
 
-<p>The neural networks course was heavy on theory. We covered perceptrons, support vector machines, feedforward networks, hopfield models, and back propagation. The textbook wasn't useful so I won't link to it. I asked the professor how I could actually build a neural network and he said, <i>"I think there is a MATLAB package"</i>. Welp.</p>
+<p>The neural networks course was heavy on theory. We covered perceptrons, support vector machines, feedforward networks, Hopfield models, and back propagation. The textbook wasn't useful so I won't link to it. I asked the professor how I could actually build a neural network and he said, <i>"I think there is a MATLAB package"</i>. Welp.</p>
 
 <p>I spent the summer and fall trying to put this knowledge to use.</p>
 
 <img src="images/neuralavatar.png" class="center" style="max-width:80%;border:1px solid #000000;" alt="">
 
 
-<p>I built a program for low-bandwidth video chat. I used OpenCV to detect the face, extract regions of the face, and then a classifier to determine the state of those regions. For example, is the mouth curving up? Is the left brow raised? Is the right eye open? I had several hundreds of labeled face images from some open database back then. The application sent the binary states over a socket to be used to draw an avatar using OpenGL.</p>
+<p>I built a program for low-bandwidth video chat. I used OpenCV to detect the face, extract regions of the face, and then a classifier to determine the state of those regions. For example, is the mouth curving up? Is the left brow raised? Is the right eye open? I had several hundred labeled face images from some open database back then. The application sent the binary states over a socket to be used to draw an avatar using OpenGL.</p>
 
 <p>It didn't work well. It was tedious to modify, it was extremely sensitive to lighting, minor changes to parameters would have big consequences, OpenCV was a pain to use, and training took forever.</p>
 
@@ -129,9 +129,9 @@
     <iframe
       width="560"
       height="315"
+      style="border: 0; max-width: 100%;"
       src="https://www.youtube.com/embed/GN3tjmGpdBY?si=0ODIfjFG7SqBxeOh"
       title="YouTube video player"
-      frameborder="0"
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
       referrerpolicy="strict-origin-when-cross-origin"
       allowfullscreen>
@@ -146,7 +146,7 @@
 
 <img src="images/cfar.png" class="center" style="max-width:80%;border:1px solid #000000;" alt="">
 
-<p>I learned how to use the <a href="https://en.wikipedia.org/wiki/C4.5_algorithm">C4.5 algorithm</a> to generate decision trees, <a href="https://en.wikipedia.org/wiki/K-means_clustering">k-means</a> and <a href="https://en.wikipedia.org/wiki/DBSCAN">DBCSCAN</a> to cluster events, and <a href="https://en.wikipedia.org/wiki/Apriori_algorithm">Apriori</a> and <a href="https://en.wikipedia.org/wiki/Collaborative_filtering">collaborative filtering</a> to find associations between events. Although fairly simple, these are surprisingly powerful. In fact, I'd say that most of the time that you think you need a big neural network, you don't!</p>
+<p>I learned how to use the <a href="https://en.wikipedia.org/wiki/C4.5_algorithm">C4.5 algorithm</a> to generate decision trees, <a href="https://en.wikipedia.org/wiki/K-means_clustering">k-means</a> and <a href="https://en.wikipedia.org/wiki/DBSCAN">DBSCAN</a> to cluster events, and <a href="https://en.wikipedia.org/wiki/Apriori_algorithm">Apriori</a> and <a href="https://en.wikipedia.org/wiki/Collaborative_filtering">collaborative filtering</a> to find associations between events. Although fairly simple, these are surprisingly powerful. In fact, I'd say that most of the time that you think you need a big neural network, you don't!</p>
 
 <img src="images/wandercode.png" class="center" style="max-width:95%;" alt="">
 
@@ -160,7 +160,7 @@
 
 <ul>
 <li>Data analysis on how developers look for information: <i>Foraging and Navigations, Fundamentally: Developers' Predictions of Value and Cost</i> (<a href="../pubs/Piorkowski2016FSE_ValueCost.pdf">pdf</a>)</li>
-<li>My Microsoft internship experience report about building a code review bot: <a href="featurestheywanted.html">When users never use they features they asked for</a></li>
+<li>My Microsoft internship experience report about building a code review bot: <a href="featurestheywanted.html">When users never use the features they asked for</a></li>
 </ul>
 
 
@@ -231,7 +231,7 @@
         </li>
       </ul>
 
-<p>Since <a href="leavingmicrosoft.html">leaving</a> Microsoft, I continue to tinker on my own AI tools, such as <a href="mirrorlang.html">Mirror</a> and <a href="promptcontext.html">Promptclipper</a>.
+<p>Since <a href="leavingmicrosoft.html">leaving</a> Microsoft, I continue to tinker on my own AI tools, such as <a href="mirrorlang.html">Mirror</a> and <a href="promptcontext.html">Promptclipper</a>.</p>
 
 
 <hr>
@@ -242,7 +242,7 @@
 
 
 
-<br><br><small>There are Amazon affiliate links on this page.</small>
+<p><small>There are Amazon affiliate links on this page.</small></p>
     <br><br><br><br>
 
 </body>

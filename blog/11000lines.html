@@ -9,7 +9,7 @@
     <meta property="og:title" content="The project with a single 11,000-line code file">
     <meta property="og:description" content="I was responsible for a critical software project written by non-programmers a decade ago.">
     <meta property="og:image" content="https://austinhenley.com/blog/images/dependency.png">
-    <meta property="og:url" content="https://austinhenley/blog/11000lines.html"> 
+    <meta property="og:url" content="https://austinhenley.com/blog/11000lines.html">
     <meta name="twitter:card" content="summary_large_image"> 
 	<link rel="stylesheet" type="text/css" href="../modesty.css">
     <link rel="alternate" type="application/rss+xml" title="RSS feed for austinhenley.com" href="https://austinhenley.com/blog/feed.rss" />
@@ -58,7 +58,7 @@
 
 <p><small><i>See the discussion of this post on <a href="https://news.ycombinator.com/item?id=30898803">Hacker News</a>, <a href="https://lobste.rs/s/wxqcul/project_with_single_11_000_line_code_file">Lobste.rs</a>, <a href="https://www.reddit.com/r/webdev/comments/ujun2o/the_project_with_a_single_11000line_code_file/">/r/webdev</a>, and <a href="https://www.reddit.com/r/programming/comments/tvnw8r/the_project_with_a_single_11000line_code_file/">/r/programming</a>.</i></small></p>
 
-<p>A long time ago at one of my first software jobs, I received a bug report for a internal product that I didn't even know existed.</p>
+<p>A long time ago at one of my first software jobs, I received a bug report for an internal product that I didn't even know existed.</p>
 
 <p>It turned out to be an application that serves up basically <b>every</b> form that any employee within the company might need. Essentially a catch-all resource. Do you need to report someone to HR? There is a form for that. Do you need a contract for a new client? There is a form for that.</p> 
 
@@ -72,13 +72,13 @@
 
 <p>It looked like the entire file would execute through from top to bottom, although I never actually confirmed it. The code followed a rough pattern of <i>fetch some data about the user, check if some conditions are met, then do some action</i> which repeated a thousand or so times.  The conditions were often as simple as:</p>
 
-<code>If (usrrps = 5) And (wauth &lt;&gt; "") Then</code>
+<p><code>If (usrrps = 5) And (wauth &lt;&gt; "") Then</code></p>
 
-<p>What came next was usually a combination of displaying a form, accessing a file on a shared drive, running a SQL query on who know whose database, and sending an email to a hardcoded address.</p>
+<p>What came next was usually a combination of displaying a form, accessing a file on a shared drive, running a SQL query on who knows whose database, and sending an email to a hardcoded address.</p>
 
 <p>Now, I had never used VBScript before (and haven't since then), but many variables appeared to be unused. The names were indecipherable. Synonyms were littered throughout.</p>
 
-<p>Something I found hilarious is that a variable might be used on lines 200-210 and then again on line 8544. No where else.</p>
+<p>Something I found hilarious is that a variable might be used on lines 200-210 and then again on line 8544. Nowhere else.</p>
 
 <p>Much of the logic appeared redundant. Probably copy and pasted at some point then later diverged. Like, how many times does the user need to be authenticated in one code file? Once I dared to clean this up and reuse the authentication response, but it broke everything. I never figured out why. To this day I sometimes lie in bed wondering what could have caused this.</p>
 
