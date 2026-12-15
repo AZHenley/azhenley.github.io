@@ -27,6 +27,18 @@ a {
     text-decoration:none;
 }
 
+a:hover, a:focus-visible {
+    text-decoration:underline;
+}
+
+img, iframe, canvas {
+    max-width:100%;
+}
+
+canvas {
+    height:auto;
+}
+
 li {
     margin:0.25em;
     font-size:96%;
@@ -105,8 +117,9 @@ blockquote p {
     line-height:1.3em;
 }
 
-.news li {
-    font-size:90%;
+.circle-list {
+    list-style-type:circle;
+    font-size:110%;
 }
 
 .right {
@@ -118,7 +131,7 @@ blockquote p {
     display: block;
     margin-left: auto;
     margin-right: auto;
-  }
+}
 
 .card {
     padding: 12px;
