@@ -62,7 +62,7 @@
 
 <p>What is the probability that it ends on the 6?</p>
 
-<p>These sort of puzzles always intrigue me. They're simple to describe and at first might even look easy to solve, but as I dig into them, my intuition leads me astray.</p>
+<p>These sorts of puzzles always intrigue me. They're simple to describe and at first might even look easy to solve, but as I dig into them, my intuition leads me astray.</p>
 
 <p>What a fun Saturday morning project! I whipped up a simulator to try it out. It works like this:</p>
 
@@ -94,13 +94,13 @@
         
         <div class="controls">
             <div class="control-group">
-                <label>Speed</label>
+                <label for="ladybug-speed">Speed</label>
                 <input type="range" id="ladybug-speed" min="1" max="500" value="5">
                 <div class="speed-display" id="ladybug-speedDisplay">5 ticks/sec</div>
             </div>
             
             <div class="control-group">
-                <label>Total Runs</label>
+                <label for="ladybug-totalRuns">Total Runs</label>
                 <input type="number" id="ladybug-totalRuns" value="100" min="1" max="10000">
             </div>
             
@@ -143,7 +143,7 @@
 
 <p>It stumped me. My guess was that 6 would be the most likely&mdash;it is the farthest away but it is also necessary to visit all other numbers first. The numbers closer to 12 would be gradually less likely. Am I right? It might remind you of other <a href="https://en.wikipedia.org/wiki/Random_walk">random walk</a> problems.</p>
 
-<p>So what is the answer? Well, I first ran the simulator 100 times and the results looked random. More runs! After ~1500 runs, all of the numbers were showing 8-10% likelihood with no discernable pattern. That isn't what I expected. After 5000 runs, they were all 8.4-9.7%. And then after 10,000 runs...</p>
+<p>So what is the answer? Well, I first ran the simulator 100 times and the results looked random. More runs! After ~1500 runs, all of the numbers were showing 8-10% likelihood with no discernible pattern. That isn't what I expected. After 5000 runs, they were all 8.4-9.7%. And then after 10,000 runs...</p>
 
 <p>Based on the simulator, <b>all numbers are equally likely with 9% probability</b>, excluding 12 of course, since that is visited first and thus can't be last. The answer is <span><sup>1</sup>&frasl;<sub>11</sub></span>.</p>
 
