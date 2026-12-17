@@ -3,11 +3,11 @@
 <head>
 	<title>Making a bignum library for fun - Austin Z. Henley</title>
 	<meta charset="UTF-8">
-	<meta name="description" content="How do computer handle really, really big numbers? Let's find out.">
+	<meta name="description" content="How do computers handle really, really big numbers? Let's find out.">
 	<meta name="author" content="Austin Z. Henley">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta property="og:title" content="Making a bignum library for fun">
-    <meta property="og:description" content="How do computer handle really, really big numbers? Let's find out.">
+    <meta property="og:description" content="How do computers handle really, really big numbers? Let's find out.">
     <meta property="og:image" content="https://austinhenley.com/blog/images/bignumsnippet.png">
     <meta property="og:url" content="https://austinhenley.com/blog/bignum1.html">
 	<meta name="twitter:card" content="summary_large_image">
@@ -64,13 +64,13 @@
 
 <hr>
 
-<p>I've always wanted to know how these bignum libraries work, so <b>this is my adventure in learning about them</b>.
+<p>I've always wanted to know how these bignum libraries work, so <b>this is my adventure in learning about them</b>.</p>
 
 <p>Since Python supports them, I thought I'd just go learn from CPython's implementation. It can be found in <a href="https://github.com/python/cpython/blob/main/Objects/longobject.c">longobject.c</a>. Nearly 6000 lines and 100 functions.</p> 
 
 <img src="images/cpythonlongobject.png" class="center" style="max-width:100%;">
 
-<p>Nevermind. It is more fun to learn from doing, so I'll implement a bignum library myself! I'm going to use C but the approach should be similar in most languages. You can see my code on <a href="https://github.com/AZHenley/bignum">GitHub</a>.</p>
+<p>Never mind. It is more fun to learn from doing, so I'll implement a bignum library myself! I'm going to use C but the approach should be similar in most languages. You can see my code on <a href="https://github.com/AZHenley/bignum">GitHub</a>.</p>
 
 <h3>Representing big numbers</h3>
 
@@ -104,7 +104,7 @@ void bignum_init(BigNum *n, const char *str) {
 
 <pre class="prettyprint lang-c">
 BigNum a;
-bignum_init(&a, "12345678901234567890");
+bignum_init(&amp;a, "12345678901234567890");
 </pre>
 
 <p>We can free the memory by using:</p>
@@ -129,7 +129,7 @@ void bignum_print(BigNum *n) {
 }
 </pre>
 
-<p>It loops through the digits, starting with the last element in the array, and print each of them as integers.</p>
+<p>It loops through the digits, starting with the last element in the array, and prints each of them as integers.</p>
 
 <p>Try it and you'll see we can now represent really big numbers. It is pretty boring though since we can't do anything with them other than look at them.</p>
 
@@ -153,7 +153,7 @@ int bignum_compare(const BigNum *a, const BigNum *b) {
 
 <p>Let's walk through it. First, we compare the <i>size</i> (how many digits) of both numbers. This easily tells us if a number is bigger than another. We return 1 if <i>a &gt; b</i> and -1 if <i>a &lt; b</i>.</p>
 
-<p>If the numbers have the same number of digits, then we do to do a digit by digit comparison. We start with the most significant digit and go until a difference is found or there are no more digits. If the numbers are equal, we return 0.</p>
+<p>If the numbers have the same number of digits, then we have to do a digit-by-digit comparison. We start with the most significant digit and go until a difference is found or there are no more digits. If the numbers are equal, we return 0.</p>
 
 <p>Here is how you can try it:</p>
 
@@ -161,13 +161,13 @@ int bignum_compare(const BigNum *a, const BigNum *b) {
 int main() {
     BigNum a, b;
 
-    bignum_init(&a, "12345678901234567890");
-    bignum_init(&b, "98765432109876543210");
+    bignum_init(&amp;a, "12345678901234567890");
+    bignum_init(&amp;b, "98765432109876543210");
 
-    bignum_print(&a);
-    bignum_print(&b);
+    bignum_print(&amp;a);
+    bignum_print(&amp;b);
 
-    int cmp = bignum_compare(&a, &b);
+    int cmp = bignum_compare(&amp;a, &amp;b);
     if (cmp &gt; 0) {
         printf("a is greater than b\n");
     } else if (cmp &lt; 0) {
@@ -176,8 +176,8 @@ int main() {
         printf("a is equal to b\n");
     }
 
-    bignum_free(&a);
-    bignum_free(&b);
+    bignum_free(&amp;a);
+    bignum_free(&amp;b);
 
     return 0;
 }
@@ -209,7 +209,7 @@ void bignum_add(BigNum *result, const BigNum *a, const BigNum *b) {
 
 <p>Let's break down how this works. First, we determine how many digits the result might be by taking the size of the bigger number and adding 1. For example, if the addition involved 99 + 3 then our bigger operand is 2 digits but we add 1 to handle the case of carrying over to a third digit (like our example would require). Then we allocate memory for a BigNum of that size.</p>
 
-<p>The loop looks more complex than it is. At each iteration, add the corresponding digits from both operands without going out of bounds of each array. If either of the arrays go out of bounds, treat the digit as a 0. Also handle the carry. Continue the loop while there are still digits or there is a carry.</p>
+<p>The loop looks more complex than it is. At each iteration, add the corresponding digits from both operands without going out of bounds of each array. If either of the arrays goes out of bounds, treat the digit as a 0. Also handle the carry. Continue the loop while there are still digits or there is a carry.</p>
 
 <p>Test it out on a variety of combinations, big and small, small and big, same sizes, different sizes, etc.</p>
 
@@ -217,18 +217,18 @@ void bignum_add(BigNum *result, const BigNum *a, const BigNum *b) {
 int main() {
     BigNum a, b, sum;
 
-    bignum_init(&a, "12345678901234567890");
-    bignum_init(&b, "98765432109876543210");
+    bignum_init(&amp;a, "12345678901234567890");
+    bignum_init(&amp;b, "98765432109876543210");
 
-    bignum_print(&a);
-    bignum_print(&b);
+    bignum_print(&amp;a);
+    bignum_print(&amp;b);
 
-    bignum_add(&sum, &a, &b);
-    bignum_print(&sum);
-    bignum_free(&sum);
+    bignum_add(&amp;sum, &amp;a, &amp;b);
+    bignum_print(&amp;sum);
+    bignum_free(&amp;sum);
 
-    bignum_free(&a);
-    bignum_free(&b);
+    bignum_free(&amp;a);
+    bignum_free(&amp;b);
 
     return 0;
 }
@@ -257,7 +257,7 @@ void bignum_multiply(BigNum *result, const BigNum *a, const BigNum *b) {
     }
     
     // Trim any leading zeros
-    while (result-&gt;size > 1 && result-&gt;digits[result-&gt;size - 1] == 0) {
+    while (result-&gt;size &gt; 1 &amp;&amp; result-&gt;digits[result-&gt;size - 1] == 0) {
         result-&gt;size--;
     }
 }
@@ -273,21 +273,21 @@ void bignum_multiply(BigNum *result, const BigNum *a, const BigNum *b) {
 int main() {
     BigNum a, b, sum, product;
 
-    bignum_init(&a, "12345678901234567890");
-    bignum_init(&b, "98765432109876543210");
+    bignum_init(&amp;a, "12345678901234567890");
+    bignum_init(&amp;b, "98765432109876543210");
 
-    bignum_print(&a);
-    bignum_print(&b);
+    bignum_print(&amp;a);
+    bignum_print(&amp;b);
 
-    bignum_add(&sum, &a, &b);
-    bignum_print(&sum);
-    bignum_free(&sum);
+    bignum_add(&amp;sum, &amp;a, &amp;b);
+    bignum_print(&amp;sum);
+    bignum_free(&amp;sum);
 
-    bignum_multiply(&product, &a, &b);
-    bignum_print(&product);
-    bignum_free(&product);
+    bignum_multiply(&amp;product, &amp;a, &amp;b);
+    bignum_print(&amp;product);
+    bignum_free(&amp;product);
 
-    int cmp_result = bignum_compare(&a, &b);
+    int cmp_result = bignum_compare(&amp;a, &amp;b);
     if (cmp_result &gt; 0) {
         printf("a is greater than b\n");
     } else if (cmp_result &lt; 0) {
@@ -296,8 +296,8 @@ int main() {
         printf("a is equal to b\n");
     }
 
-    bignum_free(&a);
-    bignum_free(&b);
+    bignum_free(&amp;a);
+    bignum_free(&amp;b);
 
     return 0;
 }
