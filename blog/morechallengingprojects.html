@@ -94,9 +94,9 @@
 
 <h3>Key-value store web API</h3>
 
-<p>A key-value store is really just a dictionary. Give it a key, get back a value. You can add new keys, remove keys, or update values. Viola, you have created a NoSQL database! But you can take it a step further and offer it as a web API, so that all your future web apps can utilize your database service.</p>
+<p>A key-value store is really just a dictionary. Give it a key, get back a value. You can add new keys, remove keys, or update values. Voila, you have created a NoSQL database! But you can take it a step further and offer it as a web API, so that all your future web apps can utilize your database service.</p>
 
-<p>I really like this project because it is <i>really</i> simple to create the basic "database". You can start by using the dictionary data structure that comes with whatever programming language you're using and slap a web API on top of it. But like all these ideas, there is a lot more that can be added: optimizations for high performance, security and multiple users, atomic transactions, data types, batch operations, persistance, failure recovery, and the ability to run it across multiple servers. Soon enough you'll have a billion dollar product like <a href="https://en.wikipedia.org/wiki/Redis">Redis</a> or <a href="https://en.wikipedia.org/wiki/Amazon_DynamoDB">Amazon DynamoDB</a>.</p>
+<p>I really like this project because it is <i>really</i> simple to create the basic "database". You can start by using the dictionary data structure that comes with whatever programming language you're using and slap a web API on top of it. But like all these ideas, there is a lot more that can be added: optimizations for high performance, security and multiple users, atomic transactions, data types, batch operations, persistence, failure recovery, and the ability to run it across multiple servers. Soon enough you'll have a billion dollar product like <a href="https://en.wikipedia.org/wiki/Redis">Redis</a> or <a href="https://en.wikipedia.org/wiki/Amazon_DynamoDB">Amazon DynamoDB</a>.</p>
 
 <p>Seriously, fire up your code editor and use your favorite language to try this one. I did it with both Go and Racket to get a feel of the differences. It was <i>quite</i> enlightening. The performance was good enough with my Go version on small tests right out of the box.</p>
 
@@ -121,7 +121,7 @@
 
 <p>My suggestion is to start by making a <a href="https://en.wikipedia.org/wiki/Text-based_web_browser">text-based web browser</a>. In fact, you might as well ignore virtually all formatting. Ignore all JavaScript and CSS. The steps would be to perform an HTTP GET with a given URL, parse the HTML to find text that should be displayed, and put it on the screen. That is it.</p>
 
-<p>Once you get just plain text, there is no short of features that you can pile on. You can add tabs, history, back and forward buttons, etc. But at some point you might want more than text... and I wish you luck. Rendering the visual elements of web pages beyond text is something I will probably never try :) but perhaps one day, when I find infinite time. Take it a step at a time, focusing on a single HTML tag and attribute. Let me know how it goes if you attempt this!</p>
+<p>Once you get just plain text, there is no shortage of features that you can pile on. You can add tabs, history, back and forward buttons, etc. But at some point you might want more than text... and I wish you luck. Rendering the visual elements of web pages beyond text is something I will probably never try :) but perhaps one day, when I find infinite time. Take it a step at a time, focusing on a single HTML tag and attribute. Let me know how it goes if you attempt this!</p>
 
 <p>Further reading:</p>
 <ul>
@@ -136,13 +136,13 @@
 
 <h3>Stock trading bot</h3>
 
-<p>Alright, here is your opportunity to build something that theoretically <i>could</i> make you rich: a stock trading bot! Like all my projects ideas, it is quite simple to build a basic trading bot, but then there are endless features and improvements you can add. You don't even need to know anything about investments to get started. Along the way you will at least learn how to utilize different web APIs, process data, and apply an existing or create your own trading strategy. You can test it out on heaps of historical data or just let it play with monopoly money.</p>
+<p>Alright, here is your opportunity to build something that theoretically <i>could</i> make you rich: a stock trading bot! Like all my project ideas, it is quite simple to build a basic trading bot, but then there are endless features and improvements you can add. You don't even need to know anything about investments to get started. Along the way you will at least learn how to utilize different web APIs, process data, and apply an existing or create your own trading strategy. You can test it out on heaps of historical data or just let it play with monopoly money.</p>
 
-<p>Not enough? Apply machine learning or setup a Twitch <a href="https://socialblade.com/blog/twitch-stockstream-bot/">stream</a> that lets strangers take control of your money.</p>
+<p>Not enough? Apply machine learning or set up a Twitch <a href="https://socialblade.com/blog/twitch-stockstream-bot/">stream</a> that lets strangers take control of your money.</p>
 
 <img src="images/stockbot.png" class="center" style="max-width:60%;">
 
-<p>Here is the route for a basic trading bot. First, identify a few big companies that interest you for your bot to trade (e.g., Apple, Tesla, and Target). Second, decide on a condition for when to buy and when to sell. For example, if the current price reaches a 52-week low, then buy. If it reaches a 52-week high, then sell. (Do <b>not</b> use this strategy with real money! It is dumb.) Third, figure out how to use a free API to get stock data. There are some nice libraries out there that make it easy. Fourth, setup a testing environment with monopoly money (and without a stock broker). Let it run!</p>
+<p>Here is the route for a basic trading bot. First, identify a few big companies that interest you for your bot to trade (e.g., Apple, Tesla, and Target). Second, decide on a condition for when to buy and when to sell. For example, if the current price reaches a 52-week low, then buy. If it reaches a 52-week high, then sell. (Do <b>not</b> use this strategy with real money! It is dumb.) Third, figure out how to use a free API to get stock data. There are some nice libraries out there that make it easy. Fourth, set up a testing environment with monopoly money (and without a stock broker). Let it run!</p>
 
 <p>Now for the endless fun... automate testing on historical data over long periods of time, implement dozens of trading algorithms and compare them, add visualizations, connect to a real stock broker using their API, try out some machine learning or evolutionary algorithms, and spam Twitter with all your successes.</p>
 
