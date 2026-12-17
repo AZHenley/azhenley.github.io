@@ -62,10 +62,10 @@
 
 <p>But as I started getting into it, I realized there is much more to this. I challenged myself to come up with as many ways to detect a vowel as possible. I even asked a few friends to give it a go. Which is the fastest? Which should never be used? Which is the most clever? Which is the most readable?</p> 
 
-<p>This post involves 11 different methods of detecting a vowel, algorithmic analysis, dissembling Python bytecode, inspecting the CPython implementation, and even looking at compiled regex opcodes. Let's go.</p>
+<p>This post involves 11 different methods of detecting a vowel, algorithmic analysis, disassembling Python bytecode, inspecting the CPython implementation, and even looking at compiled regex opcodes. Let's go.</p>
 
 <pre class="prettyprint lang-py">
-def has_vowels(s: str) -> bool:
+def has_vowels(s: str) -&gt; bool:
     ...
 </pre>
 
@@ -131,12 +131,12 @@ def nested_loop(s):
 
 <pre class="prettyprint lang-py">
 def set_intersection(s):
-    return set(s) & set("aeiouAEIOU")
+    return set(s) &amp; set("aeiouAEIOU")
 </pre>
 
 <p>It is short, clean, and a little bit clever.</p>
 
-<p>Put the input string into a set, put the vowels into another set, and do set intersection. Sets are quite efficient. Inserting into the first set is <i>O(n)</i>, the second set is constant length so creating it is <i>O(1)</i>, and the set intersection is proportional to the smaller of the two sets, which is constant length, so <i>O(1)</i>, for a overall time complexity of <i>O(n)</i>.</p>
+<p>Put the input string into a set, put the vowels into another set, and do set intersection. Sets are quite efficient. Inserting into the first set is <i>O(n)</i>, the second set is constant length so creating it is <i>O(1)</i>, and the set intersection is proportional to the smaller of the two sets, which is constant length, so <i>O(1)</i>, for an overall time complexity of <i>O(n)</i>.</p>
 
 <p>However, it will process the entire input string rather than terminate at the first vowel. For really long strings where vowels show up early, it will do a lot of useless work.</p>
 
@@ -219,7 +219,7 @@ def map_lambda(s):
 
 <pre class="prettyprint lang-py">
 primes = [i for i in range(2, 1000) if factorial(i - 1) % i == (i - 1)]
-def prime(s: str) -> bool:
+def prime(s: str) -&gt; bool:
     vowels = "aeiouAEIOU"
     vowel_primes_dict = {c: primes[ord(c)] for c in vowels}
     try:
@@ -234,7 +234,7 @@ def prime(s: str) -> bool:
 
 <h3><s>Method #12: Threads</s></h3>
 
-<p>What about parallelizing the search using threads? Break it up into <i>n</i> substrings and use one of the above methods on all the substrings. I tried. It was really, really slow. Perhaps if the strings were enormous (as in >1GB) and I <a href="https://docs.python.org/3/howto/free-threading-python.html">disabled the GIL</a>.</p>
+<p>What about parallelizing the search using threads? Break it up into <i>n</i> substrings and use one of the above methods on all the substrings. I tried. It was really, really slow. Perhaps if the strings were enormous (as in &gt;1GB) and I <a href="https://docs.python.org/3/howto/free-threading-python.html">disabled the GIL</a>.</p>
 
 <hr>
 
@@ -302,7 +302,7 @@ def prime(s: str) -> bool:
 </table>
 
 
-<p>Ok, this looks reasonable. All of the methods look fast at this length. Some notable things to call out: the simple <i>loop_in</i> is the winner but the very similar <i>loop_or</i> is quite slow. Regex search is fast&mdash;much faster than I expected actually. My beloved set intersection is plenty fast for real world use but doesn't look great in the ranking. Even the recursion beats it. Unsurprising, the prime number joke is slow. But not <i>that</i> slow.</p>
+<p>Ok, this looks reasonable. All of the methods look fast at this length. Some notable things to call out: the simple <i>loop_in</i> is the winner but the very similar <i>loop_or</i> is quite slow. Regex search is fast&mdash;much faster than I expected actually. My beloved set intersection is plenty fast for real world use but doesn't look great in the ranking. Even the recursion beats it. Unsurprisingly, the prime number joke is slow. But not <i>that</i> slow.</p>
 
 <p>The spread gets much more noticeable as the string length increases. Here are the results when the string length is 100:</p>
 
@@ -558,9 +558,9 @@ def prime(s: str) -> bool:
 
 <p>Regex still dominates, but my beloved set intersection method does much better.</p>
 
-<p>I also compared the <i>re.search</i> method to a pre-compiled regex (<i>re.compile</i>). The difference is quite large for small strings (0.009 seconds versus 0.2 seconds for 100,000 calls each with length 10) but neglible for long strings (0.234 seconds versus 0.235 seconds for 10,000 calls each with length 1000). CPython actually always compiles the regex and caches it, even if we don't explicitly call compile. See the logic in <a href="https://github.com/python/cpython/blob/main/Lib/re/__init__.py#L174">re/__init__.py</a>. The difference then is just whether we include the compilation work and cache lookups in the benchmark time.</p>
+<p>I also compared the <i>re.search</i> method to a pre-compiled regex (<i>re.compile</i>). The difference is quite large for small strings (0.009 seconds versus 0.2 seconds for 100,000 calls each with length 10) but negligible for long strings (0.234 seconds versus 0.235 seconds for 10,000 calls each with length 1000). CPython actually always compiles the regex and caches it, even if we don't explicitly call compile. See the logic in <a href="https://github.com/python/cpython/blob/main/Lib/re/__init__.py#L174">re/__init__.py</a>. The difference then is just whether we include the compilation work and cache lookups in the benchmark time.</p>
 
-<p>To summarize, for very short strings, <i>loop_in</i> is the fastest. At a length of 25, it is matched by regex. For longer strings, regex reigns supreme. Comparing <i>loop_in</i> to <i>set_intersection</i>, if vowels tend to appear early in the string, <i>loop_in</i> wins. If strings are long (>500 characters) or have sparse vowels, <i>set_intersection</i> wins.</p>
+<p>To summarize, for very short strings, <i>loop_in</i> is the fastest. At a length of 25, it is matched by regex. For longer strings, regex reigns supreme. Comparing <i>loop_in</i> to <i>set_intersection</i>, if vowels tend to appear early in the string, <i>loop_in</i> wins. If strings are long (&gt;500 characters) or have sparse vowels, <i>set_intersection</i> wins.</p>
 
 <p>You can find all the code on <a href="https://github.com/AZHenley/vowels">GitHub</a>.</p>
 
@@ -612,9 +612,9 @@ L3 END_FOR
 
 </pre>
 
-<p>The meat consists of the 7 opcodes starting at label L1. Let's go through them one by one. <i>FOR_ITER</i> pops the iterator and tries to get the next character (if there isn't one, it jumps to L3). <i>STORE_FAST</i> stores the current character into a local variable. <i>LOAD_FAST</i> places the character back onto the stack. <i>LOAD_CONST</i> pushes the vowel string onto the stack. <i>CONTAINS_OP</i> pops the two items off the stack, performs the <i>in</i> check, and pushes True or False to the stack. <i>POP_JUMP_IF_TRUE</i> jumps to L2 if the character was a vowel, otherwise continue. <i>JUMP_BACKWARD</i> goes back to L1 to repeat the process.</p>
+<p>The meat consists of the 7 opcodes starting at label L1. Let's go through them one by one. <i>FOR_ITER</i> pops the iterator and tries to get the next character (if there isn't one, it jumps to L3). <i>STORE_FAST</i> stores the current character into a local variable. <i>LOAD_FAST</i> places the character back onto the stack. <i>LOAD_CONST</i> pushes the vowel string onto the stack. <i>CONTAINS_OP</i> pops the two items off the stack, performs the <i>in</i> check, and pushes True or False to the stack. <i>POP_JUMP_IF_TRUE</i> jumps to L2 if the character was a vowel, otherwise continues. <i>JUMP_BACKWARD</i> goes back to L1 to repeat the process.</p>
 
-<p>These 7 opcodes execute for <b>every</b> single character. They are simple (except maybe <i>CONTAINS_OP</i>) though there is certainly some redudant work (like putting the vowel string on the stack each time).</p>
+<p>These 7 opcodes execute for <b>every</b> single character. They are simple (except maybe <i>CONTAINS_OP</i>) though there is certainly some redundant work (like putting the vowel string on the stack each time).</p>
 
 <p>Compare it to the regex bytecode:</p>
 
@@ -665,7 +665,7 @@ IN
 
 <hr>
 
-<p>Well, that was a fun rabbit hole. The results really were not what I expected. Regex are <b>really fast</b> and non-Pythonic code can be slow in comparison. In the end, should any of this change how you do string searches? No, not really. Do what ever is the easiest to maintain unless you are working with millions of strings and care about milliseconds. It was fun learning how all this works though.</p>
+<p>Well, that was a fun rabbit hole. The results really were not what I expected. Regexes are <b>really fast</b> and non-Pythonic code can be slow in comparison. In the end, should any of this change how you do string searches? No, not really. Do whatever is the easiest to maintain unless you are working with millions of strings and care about milliseconds. It was fun learning how all this works though.</p>
 
 <p>Now I can answer the question: <i>What is the fastest way to detect a vowel in a string?</i> A bitmap in C, probably.</p>
 
@@ -700,7 +700,7 @@ def loop_in_perm(s):
       return any(c in s for c in "aeiouAEIOU")
 </pre> 
 
-<br><br><small>There are Amazon affiliate links on this page.</small>
+<p><small>There are Amazon affiliate links on this page.</small></p>
 
 <br><br><br><br>
 
