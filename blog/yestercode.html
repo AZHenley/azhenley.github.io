@@ -59,7 +59,7 @@
 <p>Why is it so hard to see code from 5 minutes ago while in the middle of a change?</p>
 
 <h3>Undo 'til the end of time</h3>
-<p>Undo and redo can work great for small episodes of backtracking. However, there are issues: (1) If you go to a prior state and then make a new change, you can no longer redo and all those changes are lost. (2) You can not see a side-by-side comparison of the previous version and the latest version. (3) There is no visual indicator of where you are are in your undo/redo history. (4) Some code editors use a global undo stack while some have an undo stack for each open document, which can mess with your mental model of the ordering you performed actions. (5) I have found many actions in code editors that do not get added to the undo stack (e.g., changing a debugger option), which caused me problems in the midst of an annoying bug. (6) There is no indication of what steps were "big" or how long ago they happened. (6) It is tedious to backtrack one small step at a time.</p>
+<p>Undo and redo can work great for small episodes of backtracking. However, there are issues: (1) If you go to a prior state and then make a new change, you can no longer redo and all those changes are lost. (2) You can not see a side-by-side comparison of the previous version and the latest version. (3) There is no visual indicator of where you are in your undo/redo history. (4) Some code editors use a global undo stack while some have an undo stack for each open document, which can mess with your mental model of the ordering you performed actions. (5) I have found many actions in code editors that do not get added to the undo stack (e.g., changing a debugger option), which caused me problems in the midst of an annoying bug. (6) There is no indication of what steps were "big" or how long ago they happened. (7) It is tedious to backtrack one small step at a time.</p>
 
 <p>The list could go on.</p>
 
@@ -69,17 +69,17 @@
 
 <p>I'll walk through some reasons why version control does not save the day here. While a developer is making changes to code, they may not realize that they want some intermediate version from a few minutes ago until they are well into making the change and become stuck. We saw this repeatedly in our studies. This introduces a problem of <i>premature commitment</i><sup>3</sup>, which forces the developer to decide to save an intermediate version (or not to save it) before they have the information needed to make the decision (whether they will need it or not). Unless you commit code to your git repository every few minutes, working or not working, then version control won't help you here.</p>
 
-<p>Developers are often overly confident about finding the information they want and drasticly under estimate the effort required to get to it.<sup>4</sup></p>
+<p>Developers are often overly confident about finding the information they want and drastically underestimate the effort required to get to it.<sup>4</sup></p>
 
 <h3>Duplicate the file</h3>
 
-<p>Want to know what we saw developers doing instead? They either duplicate code files or took screenshots of relevant code while in the middle of a change. Even I have done something similar before: <i>I'm about to mess this up... I'll Ctrl-A and Ctrl-V this into a new tab before it gets too messy, and then I can put the window beside my editor to use as a reference.</i> I even observed a professional developer with 20 years experience doing this!</p>
+<p>Want to know what we saw developers doing instead? They either duplicated code files or took screenshots of relevant code while in the middle of a change. Even I have done something similar before: <i>I'm about to mess this up... I'll Ctrl-A, Ctrl-C, and Ctrl-V this into a new tab before it gets too messy, and then I can put the window beside my editor to use as a reference.</i> I even observed a professional developer with 20 years experience doing this!</p>
 
 <p>Back to the question, why is it so hard to see code from 5 minutes ago while in the middle of a change? Why don't code editors better support this behavior?</p>
 
 <h3>Yestercode to the rescue!</h3>
 
-<p>Back in 2015 while at National Instruments, I started sketching out designs that provide developers the information they want with less effort. It would enable viewing versions side-by-side while automatically record "important" changes. Since I had access to the source code for the LabVIEW code editor, I made a branch for my experimental version of LabVIEW with my features enabled. Although LabVIEW is a visual, drag-and-drop language, the idea still applies to traditional code editors. Then I demo'ed it to dozens of devs, managers, and outside LabVIEW users to get feedback and iterate.</p>
+<p>Back in 2015 while at National Instruments, I started sketching out designs that provide developers the information they want with less effort. It would enable viewing versions side-by-side while automatically recording "important" changes. Since I had access to the source code for the LabVIEW code editor, I made a branch for my experimental version of LabVIEW with my features enabled. Although LabVIEW is a visual, drag-and-drop language, the idea still applies to traditional code editors. Then I demo'ed it to dozens of devs, managers, and outside LabVIEW users to get feedback and iterate.</p>
 
 <img src="images/yestercode3.png" class="center" style="max-width:80%;">
 
@@ -102,7 +102,7 @@
 
 <p><small><sup>2</sup> A. Z. Henley and S. D. Fleming, "Yestercode: Improving code-change support in visual dataflow programming environments," 2016 IEEE Symposium on Visual Languages and Human-Centric Computing (VL/HCC), Cambridge, UK, 2016, pp. 106-114, doi: 10.1109/VLHCC.2016.7739672.</small></p>
 
-<p><small><sup>3</sup> T. R. Green and M. Petre, "Usability analysis of visual programming environments: a 'cognitive dimensions' framework," Journal of Visual Languages & Computing, 7 (2), 1996, pp. 131-174 doi: 10.1006/jvlc.1996.0009.</small></p>
+<p><small><sup>3</sup> T. R. Green and M. Petre, "Usability analysis of visual programming environments: a 'cognitive dimensions' framework," Journal of Visual Languages &amp; Computing, 7 (2), 1996, pp. 131-174 doi: 10.1006/jvlc.1996.0009.</small></p>
 
 <p><small><sup>4</sup> D. Piorkowski, A. Z. Henley, T. Nabi, S. D. Fleming, C. Scaffidi, and M. Burnett. "Foraging and navigations, fundamentally: developers' predictions of value and cost," 2016 24th ACM SIGSOFT International Symposium on Foundations of Software Engineering (FSE 2016), Seattle, USA, 2016, pp. 97–108. doi: 10.1145/2950290.2950302</small></p>
 
