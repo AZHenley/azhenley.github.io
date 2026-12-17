@@ -136,7 +136,7 @@
 
 <p>All of this data helps you build an understanding of the pros and cons of each design.</p>
 
-<p>I'll also throw out there that you should try to be unbiased as possible. Don't interrupt participants during the tasks and don't push them towards doing what you want. Other important questions to consider include: Which order will you give the treatments and the tasks? Is the task fair for all the treatments? Are these participants like the users we are targeting? More on these questions later.</p>
+<p>I'll also throw out there that you should try to be as unbiased as possible. Don't interrupt participants during the tasks and don't push them towards doing what you want. Other important questions to consider include: Which order will you give the treatments and the tasks? Is the task fair for all the treatments? Are these participants like the users we are targeting? More on these questions later.</p>
 
 <img src="images/hcitoolboxexamplecfar.png" class="center" style="max-width:80%;border:1px solid #000000;">
 
@@ -146,7 +146,7 @@
 
 <img src="images/hcitoolboxpatchworks.png" class="center" style="max-width:80%;border:1px solid #000000;">
 
-<p><b>Example #2:</b> I wanted to understand the effect of the code editor on code navigation time. To do so, I asked developers to perform a sequence of navigations from a specific method X to a specific method Y. I timed each of these navigations and they did so using different code editors. The task is purposely artificial since I wanted isolate just the mechanical time taken to navigate code. There were 3 treatments but each participant only received 2.</p>
+<p><b>Example #2:</b> I wanted to understand the effect of the code editor on code navigation time. To do so, I asked developers to perform a sequence of navigations from a specific method X to a specific method Y. I timed each of these navigations and they did so using different code editors. The task is purposely artificial since I wanted to isolate just the mechanical time taken to navigate code. There were 3 treatments but each participant only received 2.</p>
 
 <p><small>You can read more about this study in our <a href="../pubs/Henley2014CHI_Patchworks.pdf">CHI'14 paper</a>. We followed it up with a more realistic study of developers debugging code in our <a href="../pubs/Henley2017CHI_CodeEditors.pdf">CHI'17 paper</a>.</small></p>
 
@@ -155,15 +155,15 @@
 
 <p>It can be a big investment to get participants. Luckily, there are some lighter weight methods we can use to evaluate a UI without users!</p>
 
-<p>The most straight forward approach is to <b>count the GUI actions</b> required to perform some task with your feature/product. That likely means keystrokes, mouse movements, and clicks.</p>
+<p>The most straightforward approach is to <b>count the GUI actions</b> required to perform some task with your feature/product. That likely means keystrokes, mouse movements, and clicks.</p>
 
-<p>Do this for a several common tasks. You can even assume you are a perfect user that makes no mistakes and knows the shortest path to completing the tasks.</p>
+<p>Do this for several common tasks. You can even assume you are a perfect user that makes no mistakes and knows the shortest path to completing the tasks.</p>
 
 <p>Now go do these same tasks using your competition and count the GUI actions. How does your UI compare?</p>
 
 <p>For an example, see our <a href="../pubs/Henley2014VLHCC_Patchworks.pdf">publication</a> comparing the GUI actions needed to navigate code in different code editors. I even coded up a simulator to automate the process of counting GUI actions for different UI designs.</p>
 
-<p>More formally, you can do a <b>cognitive walkthrough</b>. It is an analytical method where you go through each step of the task and ask yourself a series of questions to understand the decisions that a user must make along the way. This is useful for uncovering assumptions we made about the design without realizing it. Traditionally, you ask a few people to do the same cognitive walkthrough and then you discuss the findings together. You can even adopt a persona, such as a new user, a user from a different domain, or a user transitioning from a specific competing software (e.g., walkthrough Microsoft Excel as a user that has only ever used Google Sheets).</i></p>
+<p>More formally, you can do a <b>cognitive walkthrough</b>. It is an analytical method where you go through each step of the task and ask yourself a series of questions to understand the decisions that a user must make along the way. This is useful for uncovering assumptions we made about the design without realizing it. Traditionally, you ask a few people to do the same cognitive walkthrough and then you discuss the findings together. You can even adopt a persona, such as a new user, a user from a different domain, or a user transitioning from a specific competing software (e.g., walk through Microsoft Excel as a user that has only ever used Google Sheets).</p>
 
 
 <h3>What if we don't have a solution yet?</h3>
@@ -211,7 +211,7 @@
 
 <p>Is your study <i>realistic</i>? Are the tasks and participants representative of what you're targeting?</p>
 
-<p>Don't forget that by observing something that you will influence the outcome. People behave very differently when they're being observed. Ever do a coding interview where someone blankly stares at you? It adds a lot of stress. Ever take an important test? You know your performance on it matters. Now consider the situation where we want feedback from someone on our new UI design. Participants might think we put a lot of effort into it and will want to only tell us nice things!</p>
+<p>Don't forget that by observing something you will influence the outcome. People behave very differently when they're being observed. Ever do a coding interview where someone blankly stares at you? It adds a lot of stress. Ever take an important test? You know your performance on it matters. Now consider the situation where we want feedback from someone on our new UI design. Participants might think we put a lot of effort into it and will want to only tell us nice things!</p>
 
 <p>The order in which treatments and tasks are given will also have an impact. Users generally perform better on the later tasks since they know what is expected and warm up. If you have a lot of tasks though then they might get tired and start putting in minimal effort (I know I have done this with surveys...). You do things like counterbalance treatments so that some participants will get Treatment Foo then Treatment Bar but others will get Treatment Bar then Treatment Foo. I also like to give warmup tasks for each treatment.</p>
 
@@ -223,7 +223,7 @@
 
 <p>For example, <a href="https://en.wikipedia.org/wiki/Wizard_of_Oz_experiment">Wizard of Oz</a> studies allow you to emulate a complex system that you haven't yet built. I once participated in such a study where I interacted with a voice assistant (think Alexa or Siri) but actually there was a person in another room typing the responses into a computer. It fooled me!</p>
   
-<p>My favorite example of a creative user study involved measuring the engagement of middle school girls using Alice, a educational programming tool. The researchers operationalized engagement by looking at how often students "snuck" extra time with Alice when they were supposed to be taking a break (<a href="https://dl.acm.org/doi/abs/10.1145/1240624.1240844">paper</a>). I would have never thought of that!
+<p>My favorite example of a creative user study involved measuring the engagement of middle school girls using Alice, an educational programming tool. The researchers operationalized engagement by looking at how often students "snuck" extra time with Alice when they were supposed to be taking a break (<a href="https://dl.acm.org/doi/abs/10.1145/1240624.1240844">paper</a>). I would have never thought of that!</p>
   
 <p>An area that I am interested to run more studies on is the <i>learnability</i> of tools. Some tools are great for experts but difficult to learn. Some tools are easy to learn but don't allow experts to be performant. Understanding that dichotomy and the transition between seems to be understudied in most software. Just tacking on shortcuts for the experts and a tutorial video for the novices is not sufficient!</p>
 
