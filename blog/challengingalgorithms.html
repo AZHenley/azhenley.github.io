@@ -68,7 +68,7 @@
 <li>Splay tree</li>
 </ul>
 
-<p><b>Note:</b> If you need an introduction to algorithms, I recommend Jeff Erickson's <i>Algorithms</i> (<a href="https://amzn.to/3G0v65I">Amazon</a>, <a href="http://jeffe.cs.illinois.edu/teaching/algorithms/?">web</a>) or Daniel Zingaro's <i>Algorithmic Thinking</i> (<a href="https://amzn.to/3HQYpJk">Amazon</a>). If you want a giant reference, then the classic is <i>Introduction to Algorithms</i> by CLRS (<a href="https://amzn.to/3hthlDv">Amazon</a>). Not enough? Watch MIT's Advanced Data Structures (<a href="https://www.youtube.com/playlist?list=PLUl4u3cNGP61hsJNdULdudlRL493b-XZf">YouTube</a>) to blow your mind.</p>
+<p><b>Note:</b> If you need an introduction to algorithms, I recommend Jeff Erickson's <i>Algorithms</i> (<a href="https://amzn.to/3G0v65I">Amazon</a>, <a href="https://jeffe.cs.illinois.edu/teaching/algorithms/">web</a>) or Daniel Zingaro's <i>Algorithmic Thinking</i> (<a href="https://amzn.to/3HQYpJk">Amazon</a>). If you want a giant reference, then the classic is <i>Introduction to Algorithms</i> by CLRS (<a href="https://amzn.to/3hthlDv">Amazon</a>). Not enough? Watch MIT's Advanced Data Structures (<a href="https://www.youtube.com/playlist?list=PLUl4u3cNGP61hsJNdULdudlRL493b-XZf">YouTube</a>) to blow your mind.</p>
 
 
 <h2>Topological sort</h2>
@@ -118,7 +118,7 @@
 
 <p>The most known unknown data structure. In fact, I polled some friends at Big Tech about what data structure they'd suggest I add to this list and <i>all of them</i> said bloom filter!</p>
 
-<p>It really only helps with large-scale problem, such as when you need a really big hash table, but it is a great introduction to <i>probabilistic data structures</i>. With very little memory, it can tell you if an item is <i>not</i> present in the table, otherwise it can only tell you <i>maybe</i> the item is present.</p>
+<p>It really only helps with large-scale problems, such as when you need a really big hash table, but it is a great introduction to <i>probabilistic data structures</i>. With very little memory, it can tell you if an item is <i>not</i> present in the table, otherwise it can only tell you <i>maybe</i> the item is present.</p>
 
 <p>Google asked me two interview problems involving these back when I was in college. Have I ever needed this in practice? Nope!</p>
 
@@ -135,7 +135,7 @@
 
 <p>What should I have used? Well, there are a few options with different tradeoffs: rope, gap buffer, or piece table. With a piece table, you track the edits performed on text rather than only keeping the resulting text. It makes a lot of other features trivial to add (e.g., undo support and incremental saving).</p>
 
-<p>Piece tables aren't only useful for text editors though. You can use it whenever you have a large buffer of data that can be arbitrarily modified.</p>
+<p>Piece tables aren't only useful for text editors though. You can use them whenever you have a large buffer of data that can be arbitrarily modified.</p>
 
 <ul>
 <li>Piece table (<a href="https://en.wikipedia.org/wiki/Piece_table">Wikipedia</a>)</li>
@@ -146,11 +146,11 @@
 
 <h2>Splay tree</h2>
 
-<p>How about a self-optimizing data structure? Splay trees are binary trees that will tend to have the more recently accessed elements closer to the root, and it does so without maintaining any additional metadata. Each time an element is accessed, it gets moved to the root.</p>
+<p>How about a self-optimizing data structure? Splay trees are binary trees that will tend to have the more recently accessed elements closer to the root, and they do so without maintaining any additional metadata. Each time an element is accessed, it gets moved to the root.</p>
 
 <img src="images/algorithmsbook.jpg" class="center" style="max-width:70%; border:1px solid #000000;">
 
-<p>It's a tree with a builtin cache and it is beautifully simple to implement! As a student, I had a really hard time implementing red-black trees (we wrote the code on paper, ugh) so I was pleasantly surprised when splay trees just clicked for me.</p>
+<p>It's a tree with a built-in cache and it is beautifully simple to implement! As a student, I had a really hard time implementing red-black trees (we wrote the code on paper, ugh) so I was pleasantly surprised when splay trees just clicked for me.</p>
 
 <ul>
 <li>Splay tree interactive visualization (<a href="https://www.cs.usfca.edu/~galles/visualization/SplayTree.html">web</a>)</li>
@@ -175,7 +175,7 @@
 <p>Try these out, and let me know if I missed any!</p>
 
 
-<br><br><small>There are Amazon affiliate links on this page.</small><br><br>
+<p><small>There are Amazon affiliate links on this page.</small></p>
 
 <br><br><br><br>
 
