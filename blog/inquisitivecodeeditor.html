@@ -75,13 +75,13 @@ These types of errors are known as <i>semantic errors</i>. It compiles, but does
 
 <h3>Correctness is hard</h3>
 
-<p>Program correctness is particularly challenging for novices because they have a different definition of correctness than professional programmers<sup>1</sup>. A study reported that students believe their code is correct when there are no more compiler errors<sup>2</sup>. Due to this flawed definition of correctness, semantic errors persist and take far longer to fix than syntax errors. In fact, semantic errors can take 50x longer for novices to fix<sup>3</sup>, if they ever fixed at all!</p>
+<p>Program correctness is particularly challenging for novices because they have a different definition of correctness than professional programmers<sup>1</sup>. A study reported that students believe their code is correct when there are no more compiler errors<sup>2</sup>. Due to this flawed definition of correctness, semantic errors persist and take far longer to fix than syntax errors. In fact, semantic errors can take 50x longer for novices to fix<sup>3</sup>, if they are ever fixed at all!</p>
 
 <p>Ultimately, the novice has a misconception about how their program will behave and it takes considerable effort for them to realize they even have a misconception.</p>
 
 <p>While looking into possible solutions, I was inspired by <a href="https://www.cs.cmu.edu/~NatProg/whyline-java.html">Whyline</a><sup>4</sup>. Whyline was <a href="https://faculty.washington.edu/ajko/">Amy Ko</a>’s dissertation project that enables programmers to ask why and why not questions about their program’s output. It provides these features by recording a program execution and using dynamic slicing to map the output in question to the sequence of code that caused the output.</p>
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/pbElN8nfe3k" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" style="border: 0; max-width: 100%;" src="https://www.youtube.com/embed/pbElN8nfe3k" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 <p>Although Whyline is fantastic for helping experienced programmers in tracking down bugs, it may not help novices with semantic errors since they often aren't even aware that they have a bug.</p>
 
@@ -93,7 +93,7 @@ These types of errors are known as <i>semantic errors</i>. It compiles, but does
 
 <ol>
 <li>The code editor detects potentially problematic code using code smell detectors, program analysis, and predictive models.</li>
-<li>The editor will ask the programmer a question about how the programmer *thinks* their code will behave.</li>
+<li>The editor will ask the programmer a question about how the programmer <i>thinks</i> their code will behave.</li>
 <li>If the answer is different than how the program will actually behave, then the tool can attempt to correct the misconception and assist in fixing the buggy code.</li>
 <li>The editor can try to prevent future misconceptions of the same type by generating test code and documentation as well as sending aggregated reports to the instructor about common issues.</li>
 </ol>
