@@ -3,11 +3,11 @@
 <head>
 	<title>"This project will only take 2 hours" - Austin Z. Henley</title>
 	<meta charset="UTF-8">
-	<meta name="description" content="Whenever I think something is simple, I try to walkthrough it and come up with all of the reasons why it isn't.">
+	<meta name="description" content="Whenever I think something is simple, I try to walk through it and come up with all of the reasons why it isn't.">
 	<meta name="author" content="Austin Z. Henley">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta property="og:title" content='"This project will only take 2 hours"'>
-    <meta property="og:description" content="Whenever I think something is simple, I try to walkthrough it and come up with all of the reasons why it isn't.">
+    <meta property="og:description" content="Whenever I think something is simple, I try to walk through it and come up with all of the reasons why it isn't.">
     <meta property="og:image" content="https://austinhenley.com/blog/images/reddittroll.png">
     <meta property="og:url" content="https://austinhenley.com/blog/thisprojectwillonlytake.html"> 
     <meta name="twitter:card" content="summary_large_image"> 
@@ -98,7 +98,7 @@
 
 <p>Is there any other information that could be useful? <b>Timestamps</b>! Looking at a raw list of URLs probably wouldn't be particularly helpful when I think about it. (I tested the idea by exporting my browser history to a text file with only the URLs.) I want to be able to answer, <i>"What was that website I sent last night?"</i>. Figuring out the best timestamp format is up for debate too. Maybe ISO 8601?</p>
 
-<p>Since reading URLs are difficult and don't convey what is on the other side, you might want the <b>website title and description</b>. In fact, if you paste a link into your favorite messaging app, it usually displays that info along with an image from the page. That means the application needs to do a HTTP GET, parse the HTML, and extract the meta data.</p>
+<p>Since URLs are difficult to read and don't convey what is on the other side, you might want the <b>website title and description</b>. In fact, if you paste a link into your favorite messaging app, it usually displays that info along with an image from the page. That means the application needs to do an HTTP GET, parse the HTML, and extract the meta data.</p>
 
 <p>I would also expect to know <b>where the URL was copied from</b>. I.e., whatever application is in focus when the clipboard is modified. It probably isn't feasible though to track everywhere it is pasted (maybe it is actually...).</p>
 
@@ -121,11 +121,11 @@
 
 <h3>How do you know a URL has been copied?</h3>
 
-<p>We haven't even talked about the core features yet! Windows and MacOS provided calls for accessing the clipboard, but <b>when do you access the clipboard</b>? Do you poll it every X seconds? Is there a event you can listen for? Are there cases when a copy event might be missed?</p>
+<p>We haven't even talked about the core features yet! Windows and MacOS provide calls for accessing the clipboard, but <b>when do you access the clipboard</b>? Do you poll it every X seconds? Is there an event you can listen for? Are there cases when a copy event might be missed?</p>
 
 <img src="images/urlregex.png" class="center" style="max-width:30%;">
 
-<p>Then once you get access to the clipboard content, <b>how do you identify URLs</b>? Maybe you find a Stack Overflow <a href="https://stackoverflow.com/q/161738/938695">question</a> asking for a regex to find URLs. Does it match <i>foobar.co</i>? Or does it require "http" or "https" at the start? Do you do a HTTP GET to check that it exists? What instances will be <b>false positives</b>?</p>
+<p>Then once you get access to the clipboard content, <b>how do you identify URLs</b>? Maybe you find a Stack Overflow <a href="https://stackoverflow.com/q/161738/938695">question</a> asking for a regex to find URLs. Does it match <i>foobar.co</i>? Or does it require "http" or "https" at the start? Do you do an HTTP GET to check that it exists? What instances will be <b>false positives</b>?</p>
 
 
 <h3>What about privacy concerns?</h3>
@@ -134,9 +134,9 @@
 
 <p>I want the ability to <b>exclude specific URLs</b>. Users can provide a list of terms that if any one term is present in a URL, it is not logged. For example, maybe I would include "utk.edu" such that any work related links are omitted from my log.</p>
 
-<p>Design question: How does the user create/edit/view this list? Is it a text file at specific path or does the application provide a settings UI that includes this?</p>
+<p>Design question: How does the user create/edit/view this list? Is it a text file at a specific path or does the application provide a settings UI that includes this?</p>
 
-<p>Oh, here is a conundrum... is the exclude list viewable by anyone and stored in plaintext? That list may contain sensitive or private terms that you wouldn't see others to see! There needs to be a way for the exclude list to be private, such as making it <b>write only or require a password</b>. Each of which adds some additional design questions.</p>
+<p>Oh, here is a conundrum... is the exclude list viewable by anyone and stored in plaintext? That list may contain sensitive or private terms that you wouldn't want others to see! There needs to be a way for the exclude list to be private, such as making it <b>write only or require a password</b>. Each of which adds some additional design questions.</p>
 
 
 <h3>How is the log file managed?</h3>
@@ -161,7 +161,7 @@
 
 <p>I'm a big fan of applications that support <b>sync'ing across machines</b> since I go back and forth between a Windows desktop and a MacBook Pro.</p>
 
-<p>To do that, it probably needs <b>user profiles</b> with the ability to logout and change users even on single machine. That means the logic managing the log now needs to consider what user is logged in!</p>
+<p>To do that, it probably needs <b>user profiles</b> with the ability to log out and change users even on a single machine. That means the logic managing the log now needs to consider what user is logged in!</p>
 
 <p>Ok, sync'ing is beyond our original scope...</p>
 

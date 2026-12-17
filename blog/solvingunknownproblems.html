@@ -60,7 +60,7 @@
 
 <p>But I've surprisingly had the most opportunities to work on these problems at <b>internships</b>!</p>
 
-<p>My research internships shocked me because they expected <i>me</i> to tell them what I was going to work on. They gave me a crazy amount of freedom in order to do this. I got shockingly comfortable with wandering the office buildings and asking senior employees in other divisions for their time. As long as I could periodically show value, my mentors gave me free reign. (I've previously written about the benefits of doing <a href="fiveinternships.html">5 internships during grad school</a>.)</p>
+<p>My research internships shocked me because they expected <i>me</i> to tell them what I was going to work on. They gave me a crazy amount of freedom in order to do this. I got shockingly comfortable with wandering the office buildings and asking senior employees in other divisions for their time. As long as I could periodically show value, my mentors gave me free rein. (I've previously written about the benefits of doing <a href="fiveinternships.html">5 internships during grad school</a>.)</p>
 
 <img src="images/wickedproblems.png" class="center" style="max-width:80%;border:1px solid #000000;">
 
@@ -90,7 +90,7 @@
 
 <img src="images/brokenwires.png" class="center" style="max-width:60%;">
 
-<p>The programmers used some pretty interesting strategies to overcome not remembering how the original code worked: they'd <b>excessively use undo/redo</b> to flip back and forth between the current state and the original state of the code (other researchers have found that Java developers do this backtracking behavior too! <a href="http://www.cs.cmu.edu/~NatProg/papers/p101-yoon-VLHCC2014.pdf">A lot</a>.), they'd <b>copy and paste the code block</b> prior to modifying it, or they'd <b>screenshot the code</b> to use as a reference! </p>
+<p>The programmers used some pretty interesting strategies to overcome not remembering how the original code worked: they'd <b>excessively use undo/redo</b> to flip back and forth between the current state and the original state of the code (other researchers have found that Java developers do this backtracking behavior too! <a href="https://www.cs.cmu.edu/~NatProg/papers/p101-yoon-VLHCC2014.pdf">A lot</a>.), they'd <b>copy and paste the code block</b> prior to modifying it, or they'd <b>screenshot the code</b> to use as a reference! </p>
 
 <p>I also asked 9 other engineers if I could come sit behind them as they were coding. Oddly enough they agreed, and even seemed eager to have someone witness their coding frustrations. It revealed many small reasons why modifying code is tedious (e.g., it is easy to mistakenly swap two inputs and not realize it). They also taught me some more strategies, such as <b>duplicating their entire code project</b> before making a change so that they could compare the runtime behavior of the original version and the changed version. I again saw them screenshotting code and a few of them would <b>make notes on paper</b> prior to making changes.</p>
 
@@ -108,7 +108,7 @@
 
 <h3>Prototypes: Yestercode and CodeDeviant</h3>
 
-<p>In the end, I was only able to design, implement, and evaluate two of the features before I left the internship. First was Yestercode, a tool that automatically shows you a side-by-side of current code and recent code while you are actively editing. There is a timeline to select which version of code to compare to. It enables you to visually see your recent code changes without relying on undo-redo. Version control won't help in these situations since these are intermediate changes that don't get commited. In a lab study, participants were far less likely to introduce bugs, reported significantly lower cognitive load, and did not require additional time while making code changes with Yestercode. I really wish Yestercode's features were available in every code editor, so I wrote a blog post covering it in more detail: <a href="yestercode.html">Why is it so hard to see code from 5 minutes ago?</a></p>
+<p>In the end, I was only able to design, implement, and evaluate two of the features before I left the internship. First was Yestercode, a tool that automatically shows you a side-by-side of current code and recent code while you are actively editing. There is a timeline to select which version of code to compare to. It enables you to visually see your recent code changes without relying on undo-redo. Version control won't help in these situations since these are intermediate changes that don't get committed. In a lab study, participants were far less likely to introduce bugs, reported significantly lower cognitive load, and did not require additional time while making code changes with Yestercode. I really wish Yestercode's features were available in every code editor, so I wrote a blog post covering it in more detail: <a href="yestercode.html">Why is it so hard to see code from 5 minutes ago?</a></p>
 
 <img src="images/yestercode3.png" class="center" style="max-width:70%;">
 
@@ -134,7 +134,7 @@
 
 <p>I never got to them.</p> 
 
-<p>A few basic automated refactorings could possibly help (LabVIEW already supports a few, like inline function and extract function), but the potential impact is <i>nothing</i> compared to the the features we came up with for modifying, comprehending, and validating code. Automated refactorings aren't used very often in other languages anyway (see <a href="https://people.engr.ncsu.edu/ermurph3/papers/tse11a.pdf">How We Refactor, and How We Know it</a>)</p>
+<p>A few basic automated refactorings could possibly help (LabVIEW already supports a few, like inline function and extract function), but the potential impact is <i>nothing</i> compared to the features we came up with for modifying, comprehending, and validating code. Automated refactorings aren't used very often in other languages anyway (see <a href="https://people.engr.ncsu.edu/ermurph3/papers/tse11a.pdf">How We Refactor, and How We Know it</a>).</p>
 
 <p>When I left, I actually was thinking: if I came up with these features in as little time as I did, I wonder what else is out there waiting to be discovered!</p>
 

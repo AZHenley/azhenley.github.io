@@ -56,7 +56,7 @@
 <p><small><i>See the discussion of this post on <a href="https://news.ycombinator.com/item?id=28699637">Hacker News</a>.</i></small></p>
 
 
-<p>It is well known in user research that if you ask a user if they want a new feature, that they will often scream, <b><i>"YES"</i></b>. Why wouldn't someone want <i>more</i> features after all? Although they may not actually use it. And you may not know that until after it is released.</p>
+<p>It is well known in user research that if you ask a user if they want a new feature, they will often scream, <b><i>"YES"</i></b>. Why wouldn't someone want <i>more</i> features after all? Although they may not actually use it. And you may not know that until after it is released.</p>
 
 <p>This is a story of a time I built exactly what developers told me they wanted, and then they didn't use it. But this time it isn't that simple. I had a lot of evidence showing the need for these features. So why weren't they using it?!</p>
 
@@ -129,11 +129,11 @@
 
 <p>This time we wanted to be more careful with the deployment. The developers might give us a second shot, but I doubt they'd give us a third. Our plan was to deploy to a small team that was located in the same building as us and get feedback from them quickly. We made it clear to them that they were a high priority to us and that we were all ears to what they had to say about the tool.</p>
 
-<p style="color:#ff8c00; text-align:center; font-size:larger"><i>"Too many useless comments."</i></p>
+<p style="color:#b35900; text-align:center; font-size:larger"><i>"Too many useless comments."</i></p>
 
 <p>They used it. But it frustrated them. It was overloading them with information and getting in their way. I received an angry email or two. There was no way we could have seen this coming... based on the use cases we were testing during development. But had we been closer to our customers, we would have. <b>I <i>should</i> have seen this coming.</b> Another lesson learned.</p>
 
-<p>We put in some hard restrictions into our tool so that it couldn't bombard any more code reviews with information. We filtered out analysis warnings that were likely to be less relevant or low priority, aggregated reoccurring warnings, and set a maximum limit to the number of warnings that would be displayed. We also added status updates from the automated reviewer, so that users would know exactly what state the system is in. In hindsight, everything the developers wanted was completely reasonable and logical. Obvious even.</p>
+<p>We put some hard restrictions into our tool so that it couldn't bombard any more code reviews with information. We filtered out analysis warnings that were likely to be less relevant or low priority, aggregated reoccurring warnings, and set a maximum limit to the number of warnings that would be displayed. We also added status updates from the automated reviewer, so that users would know exactly what state the system is in. In hindsight, everything the developers wanted was completely reasonable and logical. Obvious even.</p>
 
 <p>It was time to re-deploy to all of the teams that had initially agreed to use our tool.</p>
 
@@ -153,7 +153,7 @@
 
 <p>Fingers crossed the tool helps the developers with their code reviews over a long period of time.</p>
 
-<p>Fast forward to a few months later, we hit another problem. Analyzing the usage data isn't as straight forward as we had hoped. We made some false assumptions about the data being logged. And since I'm no longer an employee of Microsoft, I'm having to write database queries over email and wait until someone has free time to run them and send me back the anonymized, aggregate results.</p>
+<p>Fast forward to a few months later, we hit another problem. Analyzing the usage data isn't as straightforward as we had hoped. We made some false assumptions about the data being logged. And since I'm no longer an employee of Microsoft, I'm having to write database queries over email and wait until someone has free time to run them and send me back the anonymized, aggregate results.</p>
 
 <p>People did use it! We deployed it to 98 software engineers across three teams for 15 weeks. It was used for 354 code reviews by 41 different authors and 883 unique reviewers. It posted 149 analysis comments into the code reviews (plus status updates from the build and testing frameworks). It would have posted considerably more comments, but specific analysis warnings can be suppressed by a team.</p>
 
@@ -175,7 +175,7 @@
 <ul>
     <li>Keep your users in the loop, always. Do not go build in isolation.</li>
     <li>Don't underestimate engineering challenges that you only have an external view of.</li>
-    <li>Voice your concerns to your team regularly and often. They might be to solve them far more quickly than you or they might be able to identify what will turn into a major roadblock.</li>
+    <li>Voice your concerns to your team regularly and often. They might be able to solve them far more quickly than you or they might be able to identify what will turn into a major roadblock.</li>
     <li>Be ready to pivot.</li>
     <li>Users say things for a reason, but there may be more to it than face value.</li>
     <li>If you make assumptions about your users, they will find a way to surprise you.</li>
@@ -201,7 +201,7 @@
 
 <p>If you found this story interesting, read another internship story of mine: <a href="solvingunknownproblems.html">Building solutions to problems that no one knows exist yet</a>.</p>
 
-<br><br><small>There are Amazon affiliate links on this page.</small><br><br>
+<p><small>There are Amazon affiliate links on this page.</small></p>
 
 <br><br><br><br>
 
