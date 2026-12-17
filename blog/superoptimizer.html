@@ -59,7 +59,7 @@
 
 <p>For any given code snippet, is it possible to find the absolute <b>optimal</b> code that has the same output? Years ago I stumbled on this concept, known as <a href="https://en.wikipedia.org/wiki/Superoptimization">superoptimization</a>. It isn't practical but the idea has been stuck in my head.</p>
 
-<p>The way it works: generate every possible permutation of code instructions and test each generated program for equivalence to the original program. That's basically it. As you can imagine, the space of possible programs quickly <b>explodes</b>, and testing two programs for equivalence also isn't easy. But if it was possible on computers back in <a href="https://dl.acm.org/doi/abs/10.1145/36177.36194">1987</a> then surely my computer can handle it.</i></p>
+<p>The way it works: generate every possible permutation of code instructions and test each generated program for equivalence to the original program. That's basically it. As you can imagine, the space of possible programs quickly <b>explodes</b>, and testing two programs for equivalence also isn't easy. But if it was possible on computers back in <a href="https://dl.acm.org/doi/abs/10.1145/36177.36194">1987</a> then surely my computer can handle it.</p>
 
 <p>I'm going to try building a toy superoptimizer.</p>
 
@@ -233,18 +233,18 @@ INC 2
 
 <p>The performance is not good by any means. Searching for the final state <i>[1, 0, 1, 0, 1, 0]</i> with no more than 6 instructions and values only up to 2 caused the superoptimizer to generate 1,580,000,000 programs for 30+ minutes on my laptop before I killed it.</p>
 
-<img src="images/superoptimizerperformance.png" class="center" style="max-width:90%;" alt="The terminal showing that the superoptimizer still has not completed after trying 1.5 million different programs.">
+<img src="images/superoptimizerperformance.png" class="center" style="max-width:90%;" alt="The terminal showing that the superoptimizer still has not completed after trying 1.5 billion different programs.">
 
 
 <h3>Future work</h3>
 
 <p>There are many improvements to be made:</p>
 
-<p><b>Start state.</b> The emulator assumes the start state is always the same: 0 for all memory locations. But really we want to allow different start states so that the program can take inputs, like <i>fib(n)</i>, which would compute the n'th fibonacci number. We can do this by allowing the emulator to take a start state parameter that sets the first subset of memory values.</p>
+<p><b>Start state.</b> The emulator assumes the start state is always the same: 0 for all memory locations. But really we want to allow different start states so that the program can take inputs, like <i>fib(n)</i>, which would compute the nth Fibonacci number. We can do this by allowing the emulator to take a start state parameter that sets the first subset of memory values.</p>
 
 <p><b>Program equivalence.</b> To better support program equivalence, including inputs and outputs, like showing <i>fib(n)</i> is equivalent to <i>opt_fib(n)</i>, then we also need a notion of output. This can be another parameter that defines the output as the first <i>x</i> memory cells when the program finishes. Additionally, we need a function to show that the equivalence stands for multiple inputs. It is probably good enough to test a predefined set of integers for every input rather than testing them all exhaustively.</p>
 
-<p><b>Pruning.</b> The superoptimizer is searching through a ridiculous number of programs, many of which are nonsensical. For example, I peaked at thousands of generated programs and they were <i>XOR</i>ing zeros together repeatedly and overwriting unused values. It'll complicate the generation function, but it will reduce the search space dramatically.</p>
+<p><b>Pruning.</b> The superoptimizer is searching through a ridiculous number of programs, many of which are nonsensical. For example, I peeked at thousands of generated programs and they were <i>XOR</i>ing zeros together repeatedly and overwriting unused values. It'll complicate the generation function, but it will reduce the search space dramatically.</p>
 
 <p><b>More instructions.</b> Given the limited instruction set, the superoptimizer won't be able to discover more interesting patterns. The first thing I would add is some sort of conditional instruction so it can act on inputs. Like <i>CMP mem, mem</i> which sets memory location 0 to a specific value depending on if the first operand's value is greater than, less than, or equal to the second. Then I'd add whatever else is needed to implement classic functions like <i>fib(n)</i> and <i>max(a, b)</i>, probably <i>ADD</i> and <i>SUB</i>. Classic compilers are great about replacing conditionals with arithmetic so it would be a good test for a superoptimizer. Be careful with emulating jumps though since you won't know if the program ever terminates!</p>
 

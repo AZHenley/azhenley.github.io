@@ -14,6 +14,7 @@
 	<link rel="stylesheet" type="text/css" href="../modesty.css">
     <link rel="alternate" type="application/rss+xml" title="RSS feed for austinhenley.com" href="https://austinhenley.com/blog/feed.rss" />
 	<script async defer data-domain="austinhenley.com" src="https://plausible.io/js/plausible.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/google/code-prettify@master/loader/run_prettify.js"></script>
 </head>
 <body>
     <div class="card">
@@ -104,7 +105,7 @@
     <tr>
         <td>HTTP request</td>
         <td>http://www.austinhenley.com</td>
-        <td>If the line's data is empty, performs a HTTP GET at the specified URL and stores the result in data. If the line's data is not empty, performs a HTTP POST at the specified URL with the line's data as the request's body and stores the response in data.</td>
+        <td>If the line's data is empty, performs an HTTP GET at the specified URL and stores the result in data. If the line's data is not empty, performs an HTTP POST at the specified URL with the line's data as the request's body and stores the response in data.</td>
     </tr>
     <tr>
         <td>Regex</td>
@@ -119,7 +120,7 @@
     <tr>
         <td>Console IO</td>
         <td>#</td>
-        <td>If the line's data is empty, reads from stdin into the line's data. If data is not empty, write to stdout.</td>
+        <td>If the line's data is empty, reads from stdin into the line's data. If data is not empty, writes to stdout.</td>
     </tr>
     <tr>
         <td>Conditional</td>
@@ -149,7 +150,7 @@
 
 <p>The source code can be found on the GitHub <a href="https://github.com/AZHenley/hofstadter">repo</a>. There are only a few examples in the repo so please submit a PR if you come up with one!</p>
 
-<p>How did I come up with the language? I tried to deliberately think of features I had not seen in other esoteric languages, which led me to web requests and string processing. Those would make it appear useful. I then tried to figure out how to apply some sort of forced concurrency and messaging passing to make it tricky. I vaguely recall a language that used a metaphor of numbered mailboxes to pass values around, so I twisted that to be implicit, where each line has a mailbox. Then I added a standard conditional. Instead of adding a loop command, I made each line loop automatically! I conveniently forgot support for literal values, and I quite like it that way.</p>
+<p>How did I come up with the language? I tried to deliberately think of features I had not seen in other esoteric languages, which led me to web requests and string processing. Those would make it appear useful. I then tried to figure out how to apply some sort of forced concurrency and message passing to make it tricky. I vaguely recall a language that used a metaphor of numbered mailboxes to pass values around, so I twisted that to be implicit, where each line has a mailbox. Then I added a standard conditional. Instead of adding a loop command, I made each line loop automatically! I conveniently forgot support for literal values, and I quite like it that way.</p>
 
 <p>Did I achieve my goal of making an esoteric language that is capable of making something useful? Eh, <b>maybe</b>. I'm quite proud of Hofstadter. It can interact with the outside world, it has some uniqueness, and it is still surprisingly tricky to use. However, I've yet to make any notable programs using it.</p> 
 
