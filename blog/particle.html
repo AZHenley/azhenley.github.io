@@ -17,8 +17,19 @@
     <style>
         .editor {
             width: 600px;
+            max-width: 100%;
             height: 160px;
             border: 1px solid black;
+        }
+        #display {
+            width: 600px;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid black;
+        }
+        #display canvas {
+            display: block;
         }
     </style>
 </head>
@@ -58,15 +69,15 @@
 	<small>8/6/2023</small><br><br>
 
 
-<p>My most recent <a href="makinguselessstuff.html">useless</a> programing project is a particle emitter engine with an interactive playground. It involves a nice combination of mathematics and creativity that results in a visual reward. I've lost quite a bit of time by unintentionally getting sucked into tinkering with this!</p>
+<p>My most recent <a href="makinguselessstuff.html">useless</a> programming project is a particle emitter engine with an interactive playground. It involves a nice combination of mathematics and creativity that results in a visual reward. I've lost quite a bit of time by unintentionally getting sucked into tinkering with this!</p>
 
 <p>It enables you to create animated patterns from thousands of particles using a few lines of code. It works by automatically producing new particles every few frames, and you just specify the initial properties and the update behavior in JavaScript. The engine does the rest! </p>
 
-<p>Try it for yourself below. You can see the canvas, parameters, code snippets, and documentation. If you come up with any cool designs, click the <i>Share Code</i> button and <a href="mailto:austin.henley@microsoft.com">email</a> it to me so I can add it as a preset. You can also look at the source on <a href="https://github.com/AZHenley/particle">GitHub</a>.</p>
+<p>Try it for yourself below. You can see the canvas, parameters, code snippets, and documentation. If you come up with any cool designs, click the <i>Copy Code</i> button and <a href="mailto:austin.henley@microsoft.com">email</a> it to me so I can add it as a preset. You can also look at the source on <a href="https://github.com/AZHenley/particle">GitHub</a>.</p>
 
 <hr>
 
-<div id="display" style="display:table; margin-left: auto; margin-right: auto; border:1px solid black;"></div>
+<div id="display"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/pixi.js@5.3.10/dist/pixi.min.js"></script>
 <p><small>FPS: <span id="fps"></span>, Particles: <span id="particles"></span></small></p>
@@ -78,28 +89,28 @@
 <div>
     <label for="s1">Burst size: </label>
     <span id="st1"></span>
-    <input type="range" min="1" max="16" value="3" class="slider" id="s1" step="1" style="width: 180px;">
+    <input type="range" min="1" max="16" value="3" id="s1" step="1" style="width: 180px;">
 </div>
 
 
 <div>
     <label for="s2">Burst delay: </label>
     <span id="st2"></span>
-    <input type="range" min="2" max="60" value="30" class="slider" id="s2" step="1" style="width: 180px;">
+    <input type="range" min="2" max="60" value="30" id="s2" step="1" style="width: 180px;">
 </div>
 
 <br>
 
 <div>
-    <label for="tb1">Update event:</label><br>
-    <div id="tb1" class="editor"></div>
+    <span id="tb1-label">Update event:</span><br>
+    <div id="tb1" class="editor" aria-labelledby="tb1-label"></div>
 </div>
 
 <br>
 
 <div>
-    <label for="tb2">Init event:</label><br>
-    <div id="tb2" class="editor"></div>
+    <span id="tb2-label">Init event:</span><br>
+    <div id="tb2" class="editor" aria-labelledby="tb2-label"></div>
 </div>
 
 
@@ -112,7 +123,7 @@
 
 <h3>Documentation</h3>
 
-<p>The <i>Init</i> event runs once for each particle when it is created. The <i>Update</i> event runs for each particle once per frame. Each particle will be moved by its <i>speed</i> in the direction of its <i>rotation</i>. You can modify all individual particle's properties through the <i>p</i> object, like <i>p.speed</i>. You can even store your own variables, like <i>p.foobar</i>. The other properties of particles include:</p>
+<p>The <i>Init</i> event runs once for each particle when it is created. The <i>Update</i> event runs for each particle once per frame. Each particle will be moved by its <i>speed</i> in the direction of its <i>rotation</i>. You can modify an individual particle's properties through the <i>p</i> object, like <i>p.speed</i>. You can even store your own variables, like <i>p.foobar</i>. The other properties of particles include:</p>
 
 <ul>
     <li><b>x,y</b> -- position</li>
@@ -122,16 +133,16 @@
     <li><b>life</b> -- how many frames until the particle is deleted</li>
     <li><b>speed</b> -- how far to be moved at the end of the frame</li>
     <li><b>rotation</b> -- the angle to be moved at the end of the frame, in radians</li>
-    <li><b>i</b> -- the unique id of the particle, starting at 0 and counting up</li>
+    <li><b>i</b> -- the unique id of the particle, starting at 1 and counting up</li>
     <li><b>z</b> -- the depth to draw the object, smaller numbers get drawn first</li>
 </ul>
 
-<p>Any changes to the code requires clicking <i>Restart</i>. You can modify <i>Burst Size</i> and <i>Burst Delay</i> anytime with the sliders. There are also globals (treat them as read-only):</p> 
+<p>Any changes to the code require clicking <i>Restart</i>. You can modify <i>Burst Size</i> and <i>Burst Delay</i> anytime with the sliders. There are also globals (treat them as read-only):</p> 
 
 <ul>
     <li><b>height,width</b> -- size of the drawing area</li>
-    <li><b>time</b> -- number of frames that have occured</li>
-    <li><b>bursts</b> -- number of bursts that have occured</li>
+    <li><b>time</b> -- number of frames that have occurred</li>
+    <li><b>bursts</b> -- number of bursts that have occurred</li>
     <li><b>alive</b> -- number of particles currently alive</li>
     <li><b>burstsize</b> -- number of particles to create at a time</li>
     <li><b>burstdelay</b> -- delay between bursts</li>
