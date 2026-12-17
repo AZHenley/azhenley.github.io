@@ -63,16 +63,16 @@
 
 <h3>Overview of Mirror</h3>
 
-<p>I wanted to take the idea of programming by example to the extreme. In the Mirror language, all you can do is define functions through a set of example input-outputs pairs, then call the functions. That is it. Everything must be expressed through examples.</p>
+<p>I wanted to take the idea of programming by example to the extreme. In the Mirror language, all you can do is define functions through a set of example input-output pairs, then call the functions. That is it. Everything must be expressed through examples.</p>
 
 <p>Let's start with a really simple example of how we would express an <i>is_even</i> function:</p>
 
 <pre style="border: 1px solid black;">
-signature is_even(x: number) -> bool
-example is_even(0) -> true
-example is_even(1) -> false
-example is_even(222) -> true
-example is_even(-99) -> false
+signature is_even(x: number) -&gt; bool
+example is_even(0) = true
+example is_even(1) = false
+example is_even(222) = true
+example is_even(-99) = false
 </pre>
 
 <p>You provide the function name, parameters and their types, and the return type. Then you provide one or more examples with the expected result. It uses a strict syntax and supports a handful of basic types. You can create as many functions as you need and then chain them together.</p>
@@ -93,12 +93,12 @@ is_even(123456)
 <p>Here are more examples:</p>
 
 <pre style="border: 1px solid black;">
-signature foo(x: number, y: number) -> number
+signature foo(x: number, y: number) -&gt; number
 example foo(10, 3) = 101010
 example foo(1, 1) = 1
 example foo(0, 10) = 0
 
-signature bar(x: number) -> string
+signature bar(x: number) -&gt; string
 example bar(9) = "length is 1"
 example bar(3210) = "length is 4"
 
@@ -106,13 +106,13 @@ bar(foo(123, 3))
 </pre>
 
 <pre style="border: 1px solid black;">
-signature m(x: list[number]) -> number
+signature m(x: list[number]) -&gt; number
 example m([2,9,5]) = 9
 m([6,3])
 </pre>
 
 <pre style="border: 1px solid black;">
-signature counts(a: string) -> dict[string, number]
+signature counts(a: string) -&gt; dict[string, number]
 example counts("food") = {"f": 1, "o": 2, "d": 1}
 counts("tree")
 counts("anakin")
@@ -123,20 +123,20 @@ counts("anakin")
 
 <p>I made a playground that you can run in your browser. You can download the single HTML file and single JS file, and run it yourself. You'll use your own OpenAI key. It is available on <a href="https://github.com/AZHenley/Mirror">GitHub</a>.</p>
 
-<img src="images/mirrorplayground.png" class="center" style="max-width:90%;" alt="Screenshot of the Mirror playground running the browser.">
+<img src="images/mirrorplayground.png" class="center" style="max-width:90%;" alt="Screenshot of the Mirror playground running in the browser.">
 
 <p>You could also use it as a JS library (though it needs some cleaning up).</p>
 
 
 <h3>Implementation</h3>
 
-<p>So how does this magnificient piece of art work? There are two classes, the parser and the "compiler".</p>
+<p>So how does this magnificent piece of art work? There are two classes, the parser and the "compiler".</p>
 
 <p>The parser is a simple recursive descent parser that returns three things: the function signature objects, the set of examples for each function, and the function calls. The grammar is below:</p>
 
 <pre style="border: 1px solid black;">
 program = {signature | example | expression}
-signature = "signature" name "(" parameters ")" "->" type
+signature = "signature" name "(" parameters ")" "-&gt;" type
 example = "example" name "(" literals ")" "=" literal
 expression = name "(" subexpression ")"
 subexpression = (expression | literal) {"," (expression | literal)}
