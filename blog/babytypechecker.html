@@ -3,11 +3,11 @@
 <head>
 	<title>Baby's first type checker - Austin Z. Henley</title>
 	<meta charset="UTF-8">
-	<meta name="description" content="Let's build a Python type checker in 300 lines of code.">
+	<meta name="description" content="Let's build a Python type checker in 350 lines of code.">
 	<meta name="author" content="Austin Z. Henley">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta property="og:title" content="Baby's first type checker">
-    <meta property="og:description" content="Let's build a Python type checker in 300 lines of code.">
+    <meta property="og:description" content="Let's build a Python type checker in 350 lines of code.">
     <meta property="og:image" content="https://austinhenley.com/blog/images/babytypechecker.png">
     <meta property="og:url" content="https://austinhenley.com/blog/babytypechecker.html">
 	<meta name="twitter:card" content="summary_large_image">
@@ -75,8 +75,6 @@ buzz: int = 42
 <h3>Our approach</h3>
 
 <p>Our baby type checker will take a Python code file, parse it, find type annotations, and then check whether the actual types are compatible with how they are used. Once we know something's type, we propagate it through the program, verifying that the types are used in appropriate ways, while also picking up more type information along the way.</p>
-
-<!-- **Show an image of the FIND ANNOTATIONS and CHECK COMPATIBILITY. -->
 
 <p>Here is an example snippet that we will eventually be able to type check:</p>
 
@@ -246,7 +244,7 @@ def is_compatible(a: Type, b: Type) -&gt; bool:
     return False
 </pre>
 
-<p>So far we cover three common cases: (1) if either side is <i>Any</i> then it is always compatible, if their outer types don't match (e.g., an <i>int</i> and a <i>List</i>) then it is not compatible, and (3) if both are primitives then their names must match (e.g., <i>int</i> vs <i>str</i>).</p>
+<p>So far we cover three common cases: (1) if either side is <i>Any</i> then it is always compatible, (2) if their outer types don't match (e.g., an <i>int</i> and a <i>List</i>) then it is not compatible, and (3) if both are primitives then their names must match (e.g., <i>int</i> vs <i>str</i>).</p>
 
 <p>The compatibility rules will grow in complexity. Should you be able to use an <i>int</i> where a <i>float</i> is expected? What about union types, like <i>int | None</i>? If you inherit from another type, can you use them interchangeably?</p>
 
@@ -293,7 +291,7 @@ def length(xs: list[int]) -&gt; int:
 
 <h3>Check function calls</h3>
 
-<p>Next we will type check functions. This involves several pieces: the return type in the function signature, every return statement in the body, the type of all the parameters in the signature, the type of all the arguments in every call site, the return type at every call site, and expand the compatibility check. Similar to variable assignments before, we want to compare the function definition to the usage of the function.</p>
+<p>Next we will type check functions. This involves several pieces: the return type in the function signature, every return statement in the body, the type of all the parameters in the signature, the type of all the arguments in every call site, the return type at every call site, and expanding the compatibility check. Similar to variable assignments before, we want to compare the function definition to the usage of the function.</p>
 
 <p>We can track the function signatures like this:</p>
 
@@ -359,13 +357,13 @@ def visit_Return(self, n: ast.Return) -&gt; None:
                and is_compatible(a.ret, b.ret)
 </pre>
 
-<p>If you go try to run this now, the baby type checker will make a weird complaint about the call to <i>len()</i>. Why is that? Well, no where in our code do we define this function so the type checker doesn't know about it.</p>
+<p>If you go try to run this now, the baby type checker will make a weird complaint about the call to <i>len()</i>. Why is that? Well, nowhere in our code do we define this function so the type checker doesn't know about it.</p>
 
 <pre class="prettyprint lang-py">
 self.scopes[0]["len"] = CallableType([ListType(ANY)], Primitive("int"))
 </pre>
 
-<p>This is a bandaid solution where we hardcode that <i>len</i> is a function that takes an argument of type <i>Any</i> and returns an <i>int</i>.</p>
+<p>This is a bandaid solution where we hardcode that <i>len</i> is a function that takes an argument of type <i>list[Any]</i> and returns an <i>int</i>.</p>
 
 <p>Here is a different example program to highlight the function type checking:</p>
 
@@ -392,7 +390,7 @@ b: str = add(1, "two")        # ❌ argument type mismatch
 11:0: assigned int but annotation is str
 </pre>
 
-<p><i>Note: If you're following along with the code on <a href="https://github.com/AZHenley/babytypechecker">GitHub</a> code, you can use --trace with babytypechecker.py to see a detailed output, including every individual type check that passed.</i></p>
+<p><i>Note: If you're following along with the code on <a href="https://github.com/AZHenley/babytypechecker">GitHub</a>, you can use --trace with babytypechecker.py to see a detailed output, including every individual type check that passed.</i></p>
 
 
 <h3>Lists and dictionaries</h3>
@@ -436,7 +434,7 @@ def visit_List(self, n: ast.List) -&gt; Type:
     return ListType(first)
 </pre>
 
-<p>Inferring the types from dictionary lists is a similar process but also involves the keys:</p>
+<p>Inferring the types from dictionary literals is a similar process but also involves the keys:</p>
 
 <pre class="prettyprint lang-py">
 def visit_Dict(self, n: ast.Dict) -&gt; Type:
@@ -454,7 +452,7 @@ def visit_Dict(self, n: ast.Dict) -&gt; Type:
 <p>Fourth, we have to get the type of indexing a list or dictionary and pass it along:</p>
 
 <pre class="prettyprint lang-py">
-def visit_Subscript(self, n: ast.Subscript) -> Type:
+def visit_Subscript(self, n: ast.Subscript) -&gt; Type:
     container = self.eval_expr(n.value)
     index_t   = self.eval_expr(n.slice)
     if isinstance(container, ListType):
@@ -521,7 +519,7 @@ class DictType(Type):
 
 <p>Once again the parsing aspect isn't particularly interesting, it just involves understanding how Python builds the AST so you can capture the information correctly for all cases.</p>
 
-<p>We are using a helper, <i>make_union</i> that creates our union type and normalizes. So given any number of types, it inlines any nested unions and deduplicates them while also swallowing other types if there is an Any. For example:</p>
+<p>We are using a helper, <i>make_union</i>, that creates our union type and normalizes it. So given any number of types, it inlines any nested unions and deduplicates them while also swallowing other types if there is an Any. For example:</p>
 
 <pre class="prettyprint lang-py">
 make_union(int, int) -&gt; int
@@ -679,26 +677,26 @@ def f(x: Optional[int]):
     <ul style="margin-bottom: 0;"><li>list[int] element checks stop at one level, nested lists do not validate heterogeneity, tuples and sets are not recognized, and no comprehension inference</li></ul></li>
     <li>Generics and TypeVar
     <ul style="margin-bottom: 0;"><li>No unification, variance rules, or generic functions/classes</li></ul></li>
-    <li>Unions, Optionals, & type aliases
+    <li>Unions, Optionals, &amp; type aliases
     <ul style="margin-bottom: 0;"><li>Basic unions (int | None, Union[int, str], Optional[T]) are supported; no advanced union algebra or exhaustiveness analysis</li></ul></li>
-    <li>Star-arguments & keyword-only
+    <li>Star-arguments &amp; keyword-only
     <ul style="margin-bottom: 0;"><li>No checking of *args, **kwargs, positional-only parameters, or default values</li></ul></li>
     <li>Decorators that change signatures
     <ul style="margin-bottom: 0;"><li>No @overload, @classmethod, or wrappers that add or drop parameters</li></ul></li>
-    <li>Numeric tower & literals
+    <li>Numeric tower &amp; literals
     <ul style="margin-bottom: 0;"><li>No float, complex, Literal["A", "B"], or promotion (int -&gt; float)</li></ul></li>
-    <li>Protocols & structural typing
+    <li>Protocols &amp; structural typing
     <ul style="margin-bottom: 0;"><li>No Protocol, TypedDict, NewType, dataclass field inference, or PEP 681 transforms</li></ul></li>
-    <li>Async & context managers
+    <li>Async &amp; context managers
     <ul style="margin-bottom: 0;"><li>No async def, await, async with, with resource typing</li></ul></li>
     <li>Multiple-file projects
-    <ul style="margin-bottom: 0;"><li>Imports are ignored; only the single file you pass in is analysed</li></ul></li>
+    <ul style="margin-bottom: 0;"><li>Imports are ignored; only the single file you pass in is analyzed</li></ul></li>
     <li>Pattern matching (match and case)
     <ul style="margin-bottom: 0;"><li>No exhaustiveness or pattern-type checking</li></ul></li>
     <li>Built-in functions
     <ul style="margin-bottom: 0;"><li>Built-ins are treated as Any but will error when called (e.g., int() and sum())</li></ul></li>
     <li>Performance / caching
-    <ul style="margin-bottom: 0;"><li>No incremental graph, memoisation, or SARIF/JSON output for editors</li></ul></li>
+    <ul style="margin-bottom: 0;"><li>No incremental graph, memoization, or SARIF/JSON output for editors</li></ul></li>
 </ul>
 
 <p>All the code can be found on <a href="https://github.com/AZHenley/babytypechecker">GitHub</a>. I hope this article showed that type checking is fairly simple, even in a language as large as Python, although there are many scenarios that you must cover.</p>
