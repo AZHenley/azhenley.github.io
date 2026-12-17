@@ -127,7 +127,7 @@ void Parser::Instruction() {
     NextToken();
 
     // Is there at least one operand?
-    if(!CheckToken(TokenType::Newline) && !CheckToken(TokenType::Comment)) {
+    if(!CheckToken(TokenType::Newline) &amp;&amp; !CheckToken(TokenType::Comment)) {
         Operand();
         // Zero or more operands.
         while(CheckToken(TokenType::Comma)) {
@@ -142,7 +142,7 @@ void Parser::Instruction() {
 
 <pre class="prettyprint lang-c" style="margin-top: 0px; margin-bottom: 20px;">
 void Parser::Instruction() {
-    int numOperands = verifier->LookupInstruction(token->literal);
+    int numOperands = verifier-&gt;LookupInstruction(token-&gt;literal);
     if(numOperands == -1) {
         ReportError("Invalid instruction.");
     }
@@ -150,7 +150,7 @@ void Parser::Instruction() {
 
     // Is there at least one operand?
     int actNumOperands = 0;
-    if(!CheckToken(TokenType::Newline) && !CheckToken(TokenType::Comment)) {
+    if(!CheckToken(TokenType::Newline) &amp;&amp; !CheckToken(TokenType::Comment)) {
         Operand();
         actNumOperands++;
         // Zero or more operands.
@@ -174,13 +174,13 @@ void Parser::Instruction() {
 
 <h3>Features the grammar omits</h3>
 
-<p>A notable feature that cannot be parsed with this parser is math expressions. Luckily, this is a fairly easy thing to add! I have previously written a tutorial on parsing that covers math expressions. See part 1 of <a href="teenytinycompiler1.html">Let's make a Teeny Tiny compiler</a>. The GNU assembler supports two prefix operators, - and ~ for negation and complementation, and these binary operators from highest precedence to lowest: *, /, %, &lt;, &lt;&lt;, &gt;, &gt;&gt;, |, &, ^, !, +, -.</p>
+<p>A notable feature that cannot be parsed with this parser is math expressions. Luckily, this is a fairly easy thing to add! I have previously written a tutorial on parsing that covers math expressions. See part 1 of <a href="teenytinycompiler1.html">Let's make a Teeny Tiny compiler</a>. The GNU assembler supports two prefix operators, - and ~ for negation and complementation, and these binary operators from highest precedence to lowest: *, /, %, &lt;, &lt;&lt;, &gt;, &gt;&gt;, |, &amp;, ^, !, +, -.</p>
 
 <p>To support math expressions, you can expand the grammar from above with something like:</p>
 
 <pre class="prettyprint" style="margin-top: 16px; margin-bottom: 20px;">
 expression ::= bitwise {( "-" | "+" ) bitwise}
-bitwise ::= term {( '|' | '&' |'^' ) term}
+bitwise ::= term {( '|' | '&amp;' |'^' ) term}
 term ::= unary {( "/" | "*" ) unary}
 unary ::= ["+" | "-"] symbol
 </pre>
@@ -189,7 +189,7 @@ unary ::= ["+" | "-"] symbol
 
 <h3>Final thoughts</h3>
 
-<p>The core of assemblers really are quite simple. They do little more than string substitution, so parsing should be trivial. Assembly languages aren't even recursive! You just need to replace instruction mnemonics and operands with their respective binary representation. However, the mainstream assemblers allow constructs that make parsing a little more complicated, plus assembly languages are not standardized. Despite all this, this article should prove that these problems can be solved if you take them step by step.</p> 
+<p>The core of assemblers really is quite simple. They do little more than string substitution, so parsing should be trivial. Assembly languages aren't even recursive! You just need to replace instruction mnemonics and operands with their respective binary representation. However, the mainstream assemblers allow constructs that make parsing a little more complicated, plus assembly languages are not standardized. Despite all this, this article should prove that these problems can be solved if you take them step by step.</p> 
 
 <p>Hopefully this parser can help you with your RISC-V project. If you use it, shoot me an email and let me know about your project! You can find the source code on <a href="https://github.com/AZHenley/riscv-parser">GitHub</a>.</p>
 
