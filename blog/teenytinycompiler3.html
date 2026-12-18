@@ -62,7 +62,7 @@
 <p>Let's take a look at an example of Teeny Tiny code and the equivalent C code that we would like for our compiler to emit. The example is a program that calculates <i>nums</i> values of the Fibonacci sequence.</p>
 
 <div style="display:flex;">
-    <div style="flex:1;">
+    <div style="flex:1; min-width:0;">
 <pre class="prettyprint" >
 PRINT "How many fibonacci numbers do you want?"
 INPUT nums
@@ -79,7 +79,7 @@ WHILE nums &gt; 0 REPEAT
 ENDWHILE
 </pre>
     </div>
-    <div style="flex:1;">
+    <div style="flex:1; min-width:0;">
 <pre class="prettyprint lang-c" >
 #include &lt;stdio.h&gt;
 
@@ -87,7 +87,7 @@ int main(void){
     float nums, a, b, c;
 
     printf("How many fibonacci numbers do you want?\n");
-    scanf("%f", &nums);
+    scanf("%f", &amp;nums);
     printf("\n");
 
     a = 0;
@@ -274,7 +274,7 @@ return 0;
 }
 </pre>
 
-<p>This is fantastic. Teeny Tiny now emits code for printing strings. Run this with your favorite C compiler and it will work. One thing to note is that the third <i>printf</i> isn't doing anything. This is because <b>expression</b> isn't emitting anything yet. Eventually this will produce a number.</p>
+<p>This is fantastic. Teeny Tiny now emits code for printing strings. One thing to note is that the third <i>printf</i> is incomplete (so it won't compile in C just yet), because <b>expression</b> isn't emitting anything yet. Eventually this will produce a number.</p>
 
 <p>Continuing through the parser, let's replace the code for <i>IF</i> and <i>WHILE</i> statements. They look almost identical:</p>
 
@@ -364,7 +364,7 @@ return 0;
 <p>Ok ok, compile <b>hello.teeny</b> and inspect <b>out.c</b>...</p>
 
 <pre class="prettyprint lang-c" >
-#include &lt;stdio.h>
+#include &lt;stdio.h&gt;
 int main(void){
 float a;
 float b;
@@ -386,7 +386,7 @@ return 0;
 
 <p>The code definitely isn't error free, plus things are a bit hard to read without formatting. You'll see that the variable declarations are all at the top though! That is exciting. So what isn't working? Well <i>a = ;</i> certainly isn't valid C code. Looks like all the variable assignments are broken. In fact, anything that calls <b>expression</b> is emitting invalid code (still). We are making significant progress though!</p>
 
-<p>Alright, we have one more type of statement to support: <i>INPUT</i>. There are a few things to note about this. First, if the variable being referenced doesn't already exist, then we should declare it by using <b>emitter.headerLine</b>. Second, we have to include some C specific code because of how <i>scanf</i> works. We could just emit <i>scanf("%f", &foo);</i>, but that won't handle invalid input, such as when a user enters a letter. So we must also check if scanf returns 0. If it does, we clear the input buffer and we set the input variable to 0.</p> 
+<p>Alright, we have one more type of statement to support: <i>INPUT</i>. There are a few things to note about this. First, if the variable being referenced doesn't already exist, then we should declare it by using <b>emitter.headerLine</b>. Second, we have to include some C specific code because of how <i>scanf</i> works. We could just emit <i>scanf("%f", &amp;foo);</i>, but that won't handle invalid input, such as when a user enters a letter. So we must also check if scanf returns 0. If it does, we clear the input buffer and we set the input variable to 0.</p> 
 
 <p>Note: This will be a limitation of Teeny Tiny. You can't tell if the user input was the value 0 or an invalid input. They are treated the same. There are ways to fix this though. You could modify it such that an invalid input results in an obscure value, like -999, or prints an error message and asks for a valid input in a loop, or sets an error code in a flag. Every programming language handles these types of scenarios differently. The value of 0 will work for now though.</p>
 
@@ -403,7 +403,7 @@ return 0;
                 self.emitter.headerLine("float " + self.curToken.text + ";")
 
             # Emit scanf but also validate the input. If invalid, set the variable to 0 and clear the input.
-            self.emitter.emitLine("if(0 == scanf(\"%" + "f\", &" + self.curToken.text + ")) {")
+            self.emitter.emitLine("if(0 == scanf(\"%" + "f\", &amp;" + self.curToken.text + ")) {")
             self.emitter.emitLine(self.curToken.text + " = 0;")
             self.emitter.emit("scanf(\"%")
             self.emitter.emitLine("*s\");")
@@ -428,6 +428,8 @@ return 0;
             self.emitter.emit(self.curToken.text)
             self.nextToken()
             self.expression()
+        else:
+            self.abort("Expected comparison operator at: " + self.curToken.text)
         # Can have 0 or more comparison operator and expressions.
         while self.isComparisonOperator():
             self.emitter.emit(self.curToken.text)
@@ -532,7 +534,7 @@ float c;
 a = 0;
 while(a&lt;1){
 printf("Enter number of scores: \n");
-if(0 == scanf("%f", &a)) {
+if(0 == scanf("%f", &amp;a)) {
 a = 0;
 scanf("%*s");
 }
@@ -541,7 +543,7 @@ b = 0;
 s = 0;
 printf("Enter one value at a time: \n");
 while(b&lt;a){
-if(0 == scanf("%f", &c)) {
+if(0 == scanf("%f", &amp;c)) {
 c = 0;
 scanf("%*s");
 }
@@ -558,7 +560,7 @@ return 0;
 
 <h3>Compiling Teeny Tiny</h3>
 
-<p>You may notice that it is bit tedious to use Teeny Tiny. First, we have to run the Python script. Second, we run the C compiler. Third, we execute the program. There really shouldn't be so many steps. You could build this all into Teeny Tiny or you could write a script to automate it.</p>
+<p>You may notice that it is a bit tedious to use Teeny Tiny. First, we have to run the Python script. Second, we run the C compiler. Third, we execute the program. There really shouldn't be so many steps. You could build this all into Teeny Tiny or you could write a script to automate it.</p>
 
 <p>My friend, <a href="https://blog.stephenmarz.com/">Stephen Marz</a>, made a Bash script that I find helpful:</p>
 
@@ -569,7 +571,7 @@ CC="gcc"
 
 function comp {
     BN=$(basename -s .teeny $1)
-    TTOUTPUT=$(${PYTHON} ${COMPILER} $1 2&gt;&1)
+    TTOUTPUT=$(${PYTHON} ${COMPILER} $1 2&gt;&amp;1)
     if [ $? -ne 0 ]; then
         echo "${TTOUTPUT}"
     else
@@ -592,7 +594,7 @@ else
 fi
 </pre>
 
-<p>You can run it by doing <i>bash build.sh hello.teeny</i> in the terminal, and then you run the executable like <i>./hello</i> .</p>
+<p>You can run it by doing <i>bash build.sh hello.teeny</i> in the terminal, and then you run the executable like <i>./hello</i>.</p>
 
 <img src="images/teenytinyoutput3.png" class="center" style="max-width:80%;">
 
