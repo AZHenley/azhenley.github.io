@@ -56,7 +56,7 @@
 
 	<p>I've been in several situations where I needed to implement experimental features in software projects with millions of lines of code given very little time and no familiarity with the code. On reflection, I noticed that I was applying the same patterns to the projects which might be useful for others. This is the first post in a series about my design patterns for hacking together prototypes.</p>
 
-	<p>The projects included extending Microsoft's internal code reviewing tool and build system (see <a href="https://austinhenley.com/pubs/Henley2018CHI_CFar.pdf">CFar</a>) and National Instrument's LabVIEW development environment (see <a href="https://austinhenley.com/pubs/Henley2017CHI_CodeEditors.pdf">Patchworks LV</a>, <a href="https://austinhenley.com/pubs/Henley2016VLHCC_Yestercode.pdf">Yestercode</a>, and <a href="https://austinhenley.com/pubs/Henley2018VLHCC_CodeDeviant.pdf">CodeDeviant</a>). The goal of these projects was to quickly demonstrate and evaluate a proof of concept, not produce software for customers. My code was essentially "throw away."  These are not design patterns for production use!</p>
+	<p>The projects included extending Microsoft's internal code reviewing tool and build system (see <a href="https://austinhenley.com/pubs/Henley2018CHI_CFar.pdf">CFar</a>) and National Instruments' LabVIEW development environment (see <a href="https://austinhenley.com/pubs/Henley2017CHI_CodeEditors.pdf">Patchworks LV</a>, <a href="https://austinhenley.com/pubs/Henley2016VLHCC_Yestercode.pdf">Yestercode</a>, and <a href="https://austinhenley.com/pubs/Henley2018VLHCC_CodeDeviant.pdf">CodeDeviant</a>). The goal of these projects was to quickly demonstrate and evaluate a proof of concept, not produce software for customers. My code was essentially "throw away."  These are not design patterns for production use!</p>
 	
 	<hr>
 	
@@ -95,13 +95,12 @@ void closeButton_MouseLeftButtonUp(object sender, MouseButtonEventArgs e) {
 	
 	<p>I've found myself using these ugly lookup tables of object references in virtually all of my prototypes. Of course, if the code exists long enough then I will refactor it into something a little more refined :) </p>
 	
-	<p>If you want to learn about <i>real</i> design patterns then I would recommend:
+	<p>If you want to learn about <i>real</i> design patterns then I would recommend:</p>
 	<ul>
 		<li>The classic "Gang of Four" book: <a href="https://amzn.to/2oJHCl9">Design Patterns: Elements of Reusable Object-Oriented Software</a></li>
 		<li>One of my favorite programming books that can be applied to any domain: <a href="https://amzn.to/2nVn5cQ">Data Structures for Game Programmers</a></li>
 		<li>A much shorter resource that again focuses on games: <a href="https://amzn.to/2oIeZ7S">Game Programming Patterns</a> (<a href="https://gameprogrammingpatterns.com/contents.html">free</a> version)</li>
 	</ul>
-	</p>
 	
 	
 	<br><small>There are Amazon affiliate links on this page.</small><br><br><br>

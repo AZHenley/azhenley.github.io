@@ -57,13 +57,13 @@
 
 <p>When demo'ing experimental features to customers or running research studies, the software should never crash. Ever. But of course, it <i>always</i> does. In particular, the software I was working on included complex GUI systems and I would inevitably create a mess of the async tasks. Not fun to debug.</p>
 
-<p>Since I didn't have time to test or fix all the issues properly, I resorted to this <b>Catch All</b> pattern. I essentially wrap all of the major components of the system with a <i>try{} catch{}</i>, and then do one of four things:
+<p>Since I didn't have time to test or fix all the issues properly, I resorted to this <b>Catch All</b> pattern. I essentially wrap all of the major components of the system with a <i>try{} catch{}</i>, and then do one of four things:</p>
 <ol>
-    <li>Retry the user's action programatically. <small><i>Worth a shot.</i></small></li>
+    <li>Retry the user's action programmatically. <small><i>Worth a shot.</i></small></li>
     <li>Improvise and make something happen. <small><i>Good!</i></small></li>
     <li>Reset to some previous state and hope it doesn't happen again. <small><i>Not bad.</i></small></li>
     <li>Ignore the error and do nothing. <small><i>Last resort.</i></small></li>
-</ol></p>
+</ol>
 
 
 <h3>#1. Retry the user's action</h3>
@@ -77,7 +77,7 @@
 
 <img src="images/yestercodepaste.jpg" class="center" style="max-width: 70%;"><br>
 
-<p>For example, Yestercode would crash every once in a while if the user tried to copy and paste an object from it's "history view". No idea why. To get around this, I would keep track of the last selected object in the history view. If an exception ever came from doing a paste action, I would fetch the reference of the last selected object in the history view and paste that instead. Clearly, this is not fool proof. There are probably many reasons why a paste could fail, but I was assuming it was because of my buggy feature involving the history view. Good enough!</p>
+<p>For example, Yestercode would crash every once in a while if the user tried to copy and paste an object from its "history view". No idea why. To get around this, I would keep track of the last selected object in the history view. If an exception ever came from doing a paste action, I would fetch the reference of the last selected object in the history view and paste that instead. Clearly, this is not foolproof. There are probably many reasons why a paste could fail, but I was assuming it was because of my buggy feature involving the history view. Good enough!</p>
 
 
 <h3>#3. Reset to previous state</h3>
@@ -100,7 +100,7 @@ try {
   // Cross our fingers!
 }</pre>
 
-<p>As an example, about 1 in 20 times the drag-and-drop in Patchworks would cause a crash. I couldn't track down the exact issue, so instead I caught the exception and did nothing. It is as if the drag-and-drop event never happen. The program did not crash.</p>
+<p>As an example, about 1 in 20 times the drag-and-drop in Patchworks would cause a crash. I couldn't track down the exact issue, so instead I caught the exception and did nothing. It is as if the drag-and-drop event never happened. The program did not crash.</p>
 
 <p>To the user, it was rare enough that they would actually question whether they dragged the item correctly. Occasionally they might quietly say, "that was weird", but then they forget about it and move on. If you are giving a demo, you can just say "oops".</p>
 
@@ -114,8 +114,8 @@ try {
 </ul>
 
 
-<br><small>There are Amazon affiliate links on this page.</small><br><br><br>
-  
+<p><small>There are Amazon affiliate links on this page.</small></p>
+
   <br><br><br><br>
 
 </body>

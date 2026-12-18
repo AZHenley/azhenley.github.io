@@ -81,7 +81,7 @@ var names = new List&lt;String>();
     
     <h3>The Cost of Type Inference</h3>
     
-    <p>While reading code, it is often necessary for me to understand the types of each expression. So if I'm using type inference, how do I know the type of a given variable? It is easy if it is a literal. If a variable or function is named well then it is also straight forward, usually. If it isn't obvious, I may need to navigate to a function declaration to see the return type. Worst case I make a bad assumption. A few examples from production code:</p>
+    <p>While reading code, it is often necessary for me to understand the types of each expression. So if I'm using type inference, how do I know the type of a given variable? It is easy if it is a literal. If a variable or function is named well then it is also straightforward, usually. If it isn't obvious, I may need to navigate to a function declaration to see the return type. Worst case I make a bad assumption. A few examples from production code:</p>
     
     <pre class="prettyprint lang-cs">
 var fieldName = "BuildingCode"; // Easy.
@@ -103,7 +103,7 @@ var pdfMap = new Lazy&lt;T>( () => { MapEngine.CreateMap(this.x, this.y, this.zo
     
     <h3>Use it sparingly?</h3>
     
-    <p>You certainly don't always have to use type inference. Others have come up with best practices for when to use type inference (e.g., <a href="https://www.intertech.com/Blog/the-use-and-abuse-of-the-c-var-keyword/">these</a> and <a href="https://softwareengineering.stackexchange.com/a/42893/37315">these</a>). <a href="https://softwareengineering.stackexchange.com/a/271940/37315">Another</a> developer listed the benefits of explicit typing to include code-as-documentation and enabling them to follow a Test Driven Development-like process. 
+    <p>You certainly don't always have to use type inference. Others have come up with best practices for when to use type inference (e.g., <a href="https://www.intertech.com/Blog/the-use-and-abuse-of-the-c-var-keyword/">these</a> and <a href="https://softwareengineering.stackexchange.com/a/42893/37315">these</a>). <a href="https://softwareengineering.stackexchange.com/a/271940/37315">Another</a> developer listed the benefits of explicit typing to include code-as-documentation and enabling them to follow a Test Driven Development-like process.</p>
     
     <p>Microsoft seems to have even switched their stance on using type inference all over the place in C#. Since 2017, Visual Studio will give a suggestion to <i>"use explicit type instead of 'var'"</i>. In fact, <a href="https://docs.microsoft.com/en-us/visualstudio/ide/reference/convert-var-to-explicit-type?view=vs-2019">MSDN</a> explains to use the explicit type <i>"to improve the code's readability"</i> and to reserve using type inference for anonymous types.</p> 
     
@@ -116,10 +116,10 @@ var pdfMap = new Lazy&lt;T>( () => { MapEngine.CreateMap(this.x, this.y, this.zo
     
     <p>A more motivating <a href="https://softwareengineering.stackexchange.com/a/257454/37315">example</a> for type inference:</p>
     
-    <pre class="prettyprint lang-cs">
+    <pre class="prettyprint lang-java">
 for (Map.Entry&lt;Integer, Map&lt;Integer, SomeObject&lt;SomeObject, T>>> row : table.entrySet()) {
-    Integer rowKey = entry.getKey();
-    Map&lt;Integer, SomeObject&lt;SomeObject, T>> rowValue = entry.getValue();
+    Integer rowKey = row.getKey();
+    Map&lt;Integer, SomeObject&lt;SomeObject, T>> rowValue = row.getValue();
     for (Map.Entry&lt;Integer, SomeObject&lt;SomeObject, T>> col : rowValue.entrySet()) {
         Integer colKey = col.getKey();
         SomeObject&lt;SomeObject, T> colValue = col.getValue();
