@@ -71,7 +71,7 @@
 
 <h3>Text Editor</h3>
 
-<p>We use text editors everyday, but do you know how it really works? Ignoring all of the fancy features that your favorite editor has, how would you implement a textbox that supports a movable text cursor and selecting, inserting, and deleting text? No, you can't use the builtin textbox component from your favorite GUI framework!</p>
+<p>We use text editors every day, but do you know how they really work? Ignoring all of the fancy features that your favorite editor has, how would you implement a textbox that supports a movable text cursor and selecting, inserting, and deleting text? No, you can't use the builtin textbox component from your favorite GUI framework!</p>
 
 <p>The biggest challenge is figuring out how to store the text document in memory. My first thought was to use an array, but that has horrible performance if the user inserts text anywhere other than the end of the document. Luckily, there are some nice data structures to learn to solve this.</p>
 
@@ -92,7 +92,7 @@
 <p>Further reading:</p>
 <ul>
     <li>Text Editor: Data Structures (<a href="https://www.averylaird.com/programming/the%20text%20editor/2017/09/30/the-piece-table/">web</a>)</li>
-    <li>Design and Implementation of a Win32 Text Editor (<a href="http://www.catch22.net/tuts/neatpad#">web</a>)</li>
+    <li>Design and Implementation of a Win32 Text Editor (<a href="https://www.catch22.net/tuts/neatpad/">web</a>)</li>
     <li>Data Structures and Algorithms in Java (<a href="https://amzn.to/36k1kEv">Amazon</a>)</li>
 </ul>
 
@@ -107,7 +107,7 @@
 
 <p>Second, you'll learn all about the game loop. A game is effectively looping between drawing, getting user input, and processing the game logic.</p>
 
-<p>Third, you'll learn how to process user input. I never paid attention to the subtlties of initially pressing, holding, and releasing keys or mouse buttons, let alone handling things like a double click. And how often do you check for user input? If you are constantly checking then that means the rest of the game is frozen!</p>
+<p>Third, you'll learn how to process user input. I never paid attention to the subtleties of initially pressing, holding, and releasing keys or mouse buttons, let alone handling things like a double click. And how often do you check for user input? If you are constantly checking then that means the rest of the game is frozen!</p>
 
 <p>Fourth, you'll learn how to create and manage all of your game objects and their state. For example, how do you generate a dynamic number of enemies? The factory pattern helps a lot.</p>
 
@@ -131,14 +131,14 @@
 <ul>
     <li>Game Programming Patterns (<a href="https://amzn.to/2RDtk1K">Amazon</a>, <a href="https://gameprogrammingpatterns.com/contents.html">web</a>)</li>
     <li>Data Structures for Game Programmers (<a href="https://amzn.to/2qEb79b">Amazon</a>)</li>
-    <li>Programming Game AI by Example (<a href="https://amzn.to/2RDtk1K">Amazon</a>)</li>
+    <li>Programming Game AI by Example (<a href="https://link.amazon/B04ALzClY">Amazon</a>)</li>
     <li>The 8 lessons I learned from releasing 8 video games (<a href="8lessons8games.html">web</a>)</li>
 </ul>
 
 
 <h3>Compiler - Tiny BASIC</h3>
 
-<p>The most-eye opening projects I have worked on are compilers. Even now, if I have a free Sunday afternoon to do some coding, chances are it is a compiler. It is a great feeling when you create something that enables others to create more things. By implementing one I had to learn so much more about the intricacies of compilers that I normally would never think about (e.g., when do expressions get implicitly type converted).</p>
+<p>The most eye-opening projects I have worked on are compilers. Even now, if I have a free Sunday afternoon to do some coding, chances are it is a compiler. It is a great feeling when you create something that enables others to create more things. By implementing one I had to learn so much more about the intricacies of compilers that I normally would never think about (e.g., when do expressions get implicitly type converted).</p>
 
 <p>I suggest writing the compiler from scratch for a very small BASIC-like language (see <a href="https://en.wikipedia.org/wiki/Tiny_BASIC">Tiny BASIC</a>) and compile to any other language that you know well. For example, you could write a Tiny BASIC compiler in Python that outputs C# code. It does <b>not</b> have to output assembly or C! Avoiding those will let you focus on the compiler itself.</p>
 
@@ -175,7 +175,7 @@
 
 <img src="images/marzos.png" class="center" style="max-width:60%;">
 
-<p>There is a bit of a learning curve and some barriers to get started since it is dependent on hardware. However, by following a book or tutorial then you should be able to get a bootable OS working that can run your own programs. I highly recommend my colleague's free online book, <a href="http://osblog.stephenmarz.com/index.html">Making a RISC-V Operating System using Rust</a>.</p>
+<p>There is a bit of a learning curve and some barriers to get started since it is dependent on hardware. However, by following a book or tutorial then you should be able to get a bootable OS working that can run your own programs. I highly recommend my colleague's free online book, <a href="https://osblog.stephenmarz.com/index.html">Making a RISC-V Operating System using Rust</a>.</p>
 
 <p>Things to learn:</p>
 <ul>
@@ -192,7 +192,7 @@
 <p>Further reading:</p>
 <ul>
     <li>OSDev.org's wiki of resources (<a href="https://wiki.osdev.org/Main_Page">web</a>)</li>
-    <li>Making a RISC-V Operating System using Rust (<a href="http://osblog.stephenmarz.com/index.html">web</a>)</li>
+    <li>Making a RISC-V Operating System using Rust (<a href="https://osblog.stephenmarz.com/index.html">web</a>)</li>
     <li>Operating System Concepts (<a href="https://amzn.to/2E9mMjy">Amazon</a>)</li>
 </ul>
 
@@ -218,7 +218,7 @@
 
 <p>Emulating a real video game console means writing a virtual machine that pretends to function just like the actual CPU and other hardware components. This allows you to run games designed for the video game console with your emulator.</p>
 
-<p>I recommend starting by emulating CHIP-8, which is a simple, fictitious console, before moving on to a real video game console. The NES, SNES, Gameboy, and Gameboy Advance are all quite feasible to emulate, with a far amount of documentation and open source emulators already, though they each have their own quirks to make things interesting (e.g., certain games may rely on undocumented bugs/features of the specific hardware). There is also the PICO-8, which has become a very profitable "fantasy" console.</p>
+<p>I recommend starting by emulating CHIP-8, which is a simple, fictitious console, before moving on to a real video game console. The NES, SNES, Gameboy, and Gameboy Advance are all quite feasible to emulate, with a fair amount of documentation and open source emulators already, though they each have their own quirks to make things interesting (e.g., certain games may rely on undocumented bugs/features of the specific hardware). There is also the PICO-8, which has become a very profitable "fantasy" console.</p>
 
 <p>Further reading:</p>
 <ul>
