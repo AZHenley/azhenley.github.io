@@ -91,7 +91,7 @@ ENDWHILE
 	<li>Comments</li>
 </ul>
 
-<p>Although this is a standard subset of features, you may notice that there are no functions, no arrays, no way to read/write from a file, and not even an else statement. But with just this small set of constructs, you can actually do a lot. It will also setup the compiler in such a way that many other features will be straight forward to add later.</p>
+<p>Although this is a standard subset of features, you may notice that there are no functions, no arrays, no way to read/write from a file, and not even an else statement. But with just this small set of constructs, you can actually do a lot. It will also set up the compiler in such a way that many other features will be straightforward to add later.</p>
 
 <h3>Compiler Overview</h3>
 
@@ -347,7 +347,7 @@ def main():
 TokenType.PLUS
 TokenType.MINUS
 Traceback (most recent call last):
-  File "e:/projects/teenytiny/part1/teenytiny.py", line 12, in <module>
+  File "e:/projects/teenytiny/part1/teenytiny.py", line 12, in &lt;module&gt;
     main()
   File "e:/projects/teenytiny/part1/teenytiny.py", line 8, in main
     while token.kind != TokenType.EOF:
@@ -416,7 +416,7 @@ TokenType.NEWLINE
 
 <pre class="prettyprint lang-python">
         elif self.curChar == '&gt;':
-            # Check whether this is token is &gt; or &gt;=
+            # Check whether this token is &gt; or &gt;=
             if self.peek() == '=':
                 lastChar = self.curChar
                 self.nextChar()
@@ -424,7 +424,7 @@ TokenType.NEWLINE
             else:
                 token = Token(self.curChar, TokenType.GT)
         elif self.curChar == '&lt;':
-                # Check whether this is token is &lt; or &lt;=
+                # Check whether this token is &lt; or &lt;=
                 if self.peek() == '=':
                     lastChar = self.curChar
                     self.nextChar()
@@ -468,7 +468,7 @@ TokenType.NEWLINE
                 self.nextChar()
 </pre>
 
-<p>Easy enough! Now call it from <b>nextToken</b>, such that the first few lines of the function look like:</p>
+<p>Easy enough! Now call it from <b>getToken</b>, such that the first few lines of the function look like:</p>
 
 <pre class="prettyprint lang-python">
     # Return the next token.
@@ -562,7 +562,7 @@ TokenType.NEWLINE
 
 <p>Great, we are almost done with the lexer!</p>
 
-<p>The last big thing is to handle identifiers and keywords. The rules for an identifier is anything that starts with a alphabetic characters followed by zero or more alphanumeric characters. But before we call it a <i>TokenType.IDENT</i>, we have to make sure it isn't one of our keywords. Add this to <b>getToken</b>:</p>
+<p>The last big thing is to handle identifiers and keywords. The rule for an identifier is anything that starts with an alphabetic character followed by zero or more alphanumeric characters. But before we call it a <i>TokenType.IDENT</i>, we have to make sure it isn't one of our keywords. Add this to <b>getToken</b>:</p>
 
 <pre class="prettyprint lang-python">
         elif self.curChar.isalpha():

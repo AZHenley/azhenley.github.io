@@ -85,7 +85,7 @@
 program ::= {statement}
 </pre>
 
-<p>This reads as: there is a grammar rule named program that is made up of zero or more statement. What is a statement? It is another grammar rule:</p>
+<p>This reads as: there is a grammar rule named program that is made up of zero or more statements. What is a statement? It is another grammar rule:</p>
 
 <pre class="prettyprint">
 statement ::= "PRINT" (expression | string) nl
@@ -123,7 +123,7 @@ statement ::= "PRINT" (expression | string) nl
     | "GOTO" ident nl
     | "LET" ident "=" expression nl
     | "INPUT" ident nl
-comparison ::= expression (("==" | "!=" | ">" | ">=" | "<" | "<=") expression)+
+comparison ::= expression (("==" | "!=" | "&gt;" | "&gt;=" | "&lt;" | "&lt;=") expression)+
 expression ::= term {( "-" | "+" ) term}
 term ::= unary {( "/" | "*" ) unary}
 unary ::= ["+" | "-"] primary
@@ -145,7 +145,7 @@ nl ::= '\n'+
 
 <h3>Code Setup</h3>
 
-<p>We need to setup the <b>main</b> function to use our soon to exist parser. Update <b>teenytiny.py</b> with:</p>
+<p>We need to set up the <b>main</b> function to use our soon to exist parser. Update <b>teenytiny.py</b> with:</p>
 
 <pre class="prettyprint lang-python">
 from lex import *
@@ -349,7 +349,7 @@ Parsing completed.
     | "IF" comparison "THEN" nl {statement} "ENDIF" nl
 </pre>
 
-<p>This line starts with an <i>or</i>, so it is a continuation from the previous line in the grammar, and then expects an "IF" token. Next it refers to another grammar rule, <b>comparison</b>, which we will define as a function later. It will allow for the condition, like <i>foo > 5</i>. After that the language expects a "THEN" token followed by a newline. Then comes the body of the <i>if</i> statement, which allows for 0 or more statements. Lastly, it ends with an "ENDIF" token and a newline. Append this <i>elif</i> to the <i>if</i> in the <b>statement</b> function:</p>
+<p>This line starts with an <i>or</i>, so it is a continuation from the previous line in the grammar, and then expects an "IF" token. Next it refers to another grammar rule, <b>comparison</b>, which we will define as a function later. It will allow for the condition, like <i>foo &gt; 5</i>. After that the language expects a "THEN" token followed by a newline. Then comes the body of the <i>if</i> statement, which allows for 0 or more statements. Lastly, it ends with an "ENDIF" token and a newline. Append this <i>elif</i> to the <i>if</i> in the <b>statement</b> function:</p>
 
 <pre class="prettyprint lang-python">
         # "IF" comparison "THEN" {statement} "ENDIF"
@@ -469,7 +469,7 @@ Parsing completed.
 <pre class="prettyprint">
 Teeny Tiny Compiler
 PROGRAM
-Error! Invalid statement at JUMP (IDENT)
+Error. Invalid statement at JUMP (IDENT)
 </pre>
 
 <p>One quick thing before we move on. The <b>program</b> function currently can't handle newlines at the start of the input, but it is easy to fix that:</p>
@@ -491,10 +491,10 @@ Error! Invalid statement at JUMP (IDENT)
 
 <h3>Parsing Expressions</h3>
 
-<p>The parser is really coming together! We have implemented about half of the language now. We are missing <i>expressions</i>. An expression is something that can be evaluated to a value, like a math expression, <i>1+5*3</i>, or a boolean expression, <i>foo>=10</i>. Here is the grammar relevant to expressions:</p>
+<p>The parser is really coming together! We have implemented about half of the language now. We are missing <i>expressions</i>. An expression is something that can be evaluated to a value, like a math expression, <i>1+5*3</i>, or a boolean expression, <i>foo&gt;=10</i>. Here is the grammar relevant to expressions:</p>
 
 <pre class="prettyprint">
-comparison ::= expression (("==" | "!=" | ">" | ">=" | "<" | "<=") expression)+
+comparison ::= expression (("==" | "!=" | "&gt;" | "&gt;=" | "&lt;" | "&lt;=") expression)+
 expression ::= term {( "-" | "+" ) term}
 term ::= unary {( "/" | "*" ) unary}
 unary ::= ["+" | "-"] primary
@@ -512,7 +512,7 @@ primary ::= number | ident
 <p>The <i>comparison</i> rule is a bit different. We don't want comparison operators (e.g., !=) to be allowed in math expressions. So to control where they are allowed (i.e., IF statements and WHILE loops), we have a special rule for them that requires at least one comparison operator. On the left and right hand side of the comparison operator is an <i>expression</i>. Now any place we allow only math expressions, we expect <i>expression</i>, and any place we allow boolean expressions, we expect <i>comparison</i>. The code for <b>comparison</b> is:</p>
 
 <pre class="prettyprint lang-python">
-    # comparison ::= expression (("==" | "!=" | ">" | ">=" | "<" | "<=") expression)+
+    # comparison ::= expression (("==" | "!=" | "&gt;" | "&gt;=" | "&lt;" | "&lt;=") expression)+
     def comparison(self):
         print("COMPARISON")
 
@@ -530,7 +530,7 @@ primary ::= number | ident
             self.expression()
 </pre>
 
-<p>To make the code easier to read, I created the <b>isComparisonOperator</b>:</p>
+<p>To make the code easier to read, I created the <b>isComparisonOperator</b> function:</p>
 
 <pre class="prettyprint lang-python" >
     # Return true if the current token is a comparison operator.
@@ -675,7 +675,7 @@ PRINT index
 GOTO main
 </pre>
 
-<p>So even though our input code conforms to the grammar, it is nonsensical. We are attempting to PRINT an undeclared variable and GOTO an undeclared label. The compiler should do something about this! As we are parsing, the compiler can keep track of which variables and labels have been declared as well as which labels have been goto'ed. If an undeclared variable is referenced, it can print an error. At the end of parsing, it can also check to make sure that all labels have been declared. Since labels can be goto'ed before they are referenced, we will keep track of both labels and gotos.</p>
+<p>So even though our input code conforms to the grammar, it is nonsensical. We are attempting to PRINT an undeclared variable and GOTO an undeclared label. The compiler should do something about this! As we are parsing, the compiler can keep track of which variables and labels have been declared as well as which labels have been goto'ed. If an undeclared variable is referenced, it can print an error. At the end of parsing, it can also check to make sure that all labels have been declared. Since labels can be goto'ed before they are declared, we will keep track of both labels and gotos.</p>
 
 <p>Update <b>__init__</b> to initialize three sets:</p>
 
@@ -800,7 +800,8 @@ STATEMENT-PRINT
 EXPRESSION
 TERM
 UNARY
-Error! Referencing variable before assignment: index
+PRIMARY (index)
+Error. Referencing variable before assignment: index
 </pre>
 
 <p>Now it reports an error, as it should.</p>
