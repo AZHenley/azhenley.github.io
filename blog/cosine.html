@@ -3,7 +3,7 @@
 <head>
 	<title>Implementing cosine in C from scratch - Austin Z. Henley</title>
 	<meta charset="UTF-8">
-	<meta name="description" content="How does the math library's trigonometric function work?"">
+	<meta name="description" content="How does the math library's trigonometric function work?">
 	<meta name="author" content="Austin Z. Henley">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta property="og:title" content="Implementing cosine in C from scratch">
@@ -60,13 +60,13 @@
 
 <p><b>TL;DR:</b> <i>I explored how to implement cosine using a few different approaches. One of the implementations is nearly <b>3x</b> faster than <b>math.h</b> if you are ok with 4 decimal places of precision.</i></p>
 
-<p>Have you ever wondered how the math library in your favorite programming language implements trigonometric functions, like cosine? It is such a common function that you can find in any and every math library so it must be fairly straight forward, right? Oh no. It most definitely is not.</p>
+<p>Have you ever wondered how the math library in your favorite programming language implements trigonometric functions, like cosine? It is such a common function that you can find in any and every math library so it must be fairly straightforward, right? Oh no. It most definitely is not.</p>
 
-<p>This all started when my friend and colleague, <a href="http://stephenmarz.com">Dr. Stephen Marz</a>, was working on the kernel of an operating system and I suggested that he draw the cosine function on the screen. I often use cosine as a "hello, world" for graphical applications. The problem: his kernel can not use the C standard library (goodbye <i>math.h</i>!) and it targets the RISC-V architecture (nothing like the Intel <i>fcos</i> instruction!).</p>
+<p>This all started when my friend and colleague, <a href="https://stephenmarz.com">Dr. Stephen Marz</a>, was working on the kernel of an operating system and I suggested that he draw the cosine function on the screen. I often use cosine as a "hello, world" for graphical applications. The problem: his kernel can not use the C standard library (goodbye <i>math.h</i>!) and it targets the RISC-V architecture (nothing like the Intel <i>fcos</i> instruction!).</p>
 
 <p>A long adventure ensued.</p>
 
-<p>You must realize that I am neither a mathematician or a systems programming guru. In fact, out of my 10 years of college studying mathematics and computer science, I somehow never took a trigonometry course. So I'm going to walk you through my hurdles of investigating and implementing cosine in C. The goals are:</p>
+<p>You must realize that I am neither a mathematician nor a systems programming guru. In fact, out of my 10 years of college studying mathematics and computer science, I somehow never took a trigonometry course. So I'm going to walk you through my hurdles of investigating and implementing cosine in C. The goals are:</p>
 
 <ul>
     <li>Simple <i>enough</i> that even I can understand the code.</li>
@@ -80,7 +80,7 @@
 
 <ul>
     <li>Why do I care about cosine?</li>
-    <li>Methods to compute cosine</li>
+    <li>Methods to calculate cosine</li>
     <li>Benchmark setup</li>
     <li>First attempt: Naive Taylor series with literals</li>
     <li>Second attempt: Better Taylor series with literals</li>
@@ -116,7 +116,7 @@ function move(obj) {
 
 <img src="images/taylorseries.png" class="center" style="max-width:50%;">
 
-<p>This seems to be the defacto way of calculating cosine in math libraries, at least at a high level. Given more terms, the approximation will be more accurate.</p>
+<p>This seems to be the de facto way of calculating cosine in math libraries, at least at a high level. Given more terms, the approximation will be more accurate.</p>
 
 <p>One thought that came to my mind is to use a <b>lookup table</b>. It is a precalculated array of values that can be used to look up the closest cosine value given some input. This wasn't uncommon at all back when computing power was more limited. I couldn't find any notable projects on GitHub that use a table for trig functions, but I'm sure they exist.</p>
 
@@ -124,11 +124,11 @@ function move(obj) {
 
 <img src="images/cordic.png" class="center" style="max-width:50%;">
 
-<p>Then there is the Intel CPU <b>fcos</b> instruction. The instruction computes cosine given a floating-point value in radians in the range -2^63 to 2^63 stored in a FPU register and replaces it with the result. I'm not sure if modern Intel CPUs still use the CORDIC method, and if so, whether it is implemented in hardware or software. After dissembling a few programs that use cosine, I could not find one that actually used the fcos instruction. Although it is fast, others have <a href="http://notabs.org/fpuaccuracy/">documented</a> the inaccuracy of the instruction, most notably when the argument approaches multiples of pi/2. For more details, see this unofficial <a href="https://mudongliang.github.io/x86/html/file_module_x86_id_89.html">documentation</a> or the official Intel <a href="https://software.intel.com/sites/default/files/managed/39/c5/325462-sdm-vol-1-2abcd-3abcd.pdf">reference</a>.</p>
+<p>Then there is the Intel CPU <b>fcos</b> instruction. The instruction computes cosine given a floating-point value in radians in the range -2^63 to 2^63 stored in an FPU register and replaces it with the result. I'm not sure if modern Intel CPUs still use the CORDIC method, and if so, whether it is implemented in hardware or software. After disassembling a few programs that use cosine, I could not find one that actually used the fcos instruction. Although it is fast, others have <a href="https://notabs.org/fpuaccuracy/">documented</a> the inaccuracy of the instruction, most notably when the argument approaches multiples of pi/2. For more details, see this unofficial <a href="https://mudongliang.github.io/x86/html/file_module_x86_id_89.html">documentation</a> or the official Intel <a href="https://software.intel.com/sites/default/files/managed/39/c5/325462-sdm-vol-1-2abcd-3abcd.pdf">reference</a>.</p>
 
-<p>Now, any sane person will just use C's <b>math.h</b>. And for everyday purposes, you probably should. But remember, we couldn't use anything from the standard library. Also, that wouldn't be any fun. I did compare the accuracy of math.h's cosine function on my computer to Wolfram Alpha. I found that math.h is accurate up to 15 digits of precision, which is way more than I will ever need.
+<p>Now, any sane person will just use C's <b>math.h</b>. And for everyday purposes, you probably should. But remember, we couldn't use anything from the standard library. Also, that wouldn't be any fun. I did compare the accuracy of math.h's cosine function on my computer to Wolfram Alpha. I found that math.h is accurate up to 15 digits of precision, which is way more than I will ever need.</p>
     
-<p>To see how the standard library computes cosine, I went and looked at the source of several C standard library implementations. Glibc, Newlibc, Musl, etc. Even though they looked like they were using a Taylor series, these were a bit too much for me to get my head around. They were all very different from one another, often relied on several dense functions, were littered with magic numbers, had tables of precomputed values, and were using extensive bit trickery. Someone spent a lot of time on making these fast.</p>
+<p>To see how the standard library computes cosine, I went and looked at the source of several C standard library implementations. Glibc, Newlib, Musl, etc. Even though they looked like they were using a Taylor series, these were a bit too much for me to get my head around. They were all very different from one another, often relied on several dense functions, were littered with magic numbers, had tables of precomputed values, and were using extensive bit trickery. Someone spent a lot of time on making these fast.</p>
 
 <p>Here is a screenshot of when I was trying to walk through the relevant code in Musl. From <a href="https://github.com/ifduyue/musl/blob/master/src/math/cos.c">cos()</a> to <a href="https://github.com/ifduyue/musl/blob/master/src/math/__cos.c">__cos()</a> to <a href="https://github.com/ifduyue/musl/blob/master/src/math/__rem_pio2.c">__rem_pio2()</a>.</p>
 
@@ -206,7 +206,7 @@ double cos_taylor_literal_6terms_naive(double x) {
 
 <img src="images/cosinegraph2.png" class="center" style="max-width:80%;">
 
-<p>Much better. But it still explodes as it approaches to 2pi.</p>
+<p>Much better. But it still explodes as it approaches 2pi.</p>
 
 <h3 style="margin-top:22px;margin-bottom:15px;">Second attempt: Better Taylor series with literals</h3>
 
@@ -288,7 +288,7 @@ double cos_taylor_literal_10terms(double x)
 
 <h3>Third attempt: Taylor series with running product</h3>
 
-<p>After showing my progress to <a href="http://stephenmarz.com">Dr. Marz</a>, he did some algebra magic and sent me over his modified version. His method removes a lot of redundant calculations by storing them and has the added benefit of allowing you to specify how many terms in you want. For particular applications, this could be handy so that you can have varying degrees of precision/speed as a parameter.</p>
+<p>After showing my progress to <a href="https://stephenmarz.com">Dr. Marz</a>, he did some algebra magic and sent me over his modified version. His method removes a lot of redundant calculations by storing them and has the added benefit of allowing you to specify how many terms you want. For particular applications, this could be handy so that you can have varying degrees of precision/speed as a parameter.</p>
 
 <pre class="prettyprint lang-c">
 double cos_taylor_running_yterms(double x, int y)
@@ -351,10 +351,10 @@ if __name__ == '__main__':
     main(open("costable_0_0001.h", "w"), 0.0001, "costable_0_0001")
 </pre>
 
-<p>We wanted to test our tables with different precision. We generated tables with 8 values, 64 values, 630 values, 6285 values, and 62833 values. The cost comes in the form of an increased executable. The 1.0 and 0.1 tables aren't noticeable, but the other tables increased the executable size by about 5KB, 50KB, and 500KB, respectively.</p>
+<p>We wanted to test our tables with different precision. We generated tables with 8 values, 64 values, 630 values, 6285 values, and 62833 values. The cost comes in the form of an increased executable size. The 1.0 and 0.1 tables aren't noticeable, but the other tables increased the executable size by about 5KB, 50KB, and 500KB, respectively.</p>
 
 <pre class="prettyprint lang-c">
-double absd(double a) { *((unsigned long *)&a) &= ~(1UL &lt;&lt; 63); return a; }
+double absd(double a) { *((unsigned long *)&amp;a) &amp;= ~(1UL &lt;&lt; 63); return a; }
 
 double cos_table_0_01(double x)
 {
